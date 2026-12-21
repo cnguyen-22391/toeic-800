@@ -1,24 +1,25 @@
-# TOEIC 800 Master — Lộ Trình 90 Ngày Chinh Phục 800+ TOEIC
+# TOEIC 800 Master — 90-Day TOEIC 800+ Study Platform
 
-Ứng dụng web luyện thi TOEIC mục tiêu **800+ trong vòng 3 tháng (90 ngày)**, lưu trữ dữ liệu trực tiếp trên trình duyệt (`localStorage`) kèm chức năng sao lưu / khôi phục file JSON.
+A zero-dependency web application designed to help you achieve **TOEIC 800+ in 3 months (90 days)**. All study data is stored locally in your browser (`localStorage`) with built-in JSON export/import backup.
 
-## Tính năng chính
+## Key Features
 
-- **Dashboard theo dõi tiến độ**:
-  - Đếm ngược lộ trình 90 ngày, chuỗi ngày học liên tiếp (streak), và điểm TOEIC ước tính quy đổi theo thang 10–990 (Listening 5–495 + Reading 5–495).
-  - Checklist nhiệm vụ mỗi ngày: **20 từ vựng mới** + **1 bộ đề 60 câu**.
-  - Biểu đồ tiến bộ điểm số, biểu đồ tỷ lệ đúng theo từng Part (Part 1 → Part 7), và nhật ký hoạt động 30 ngày gần nhất.
-- **Học 20 từ vựng mỗi ngày (600 từ vựng TOEIC 800 — 30 chủ đề)**:
-  - Chế độ **Flashcard 3D** có phát âm chuẩn tiếng Anh qua Web Speech API, phiên âm IPA, nghĩa tiếng Việt và câu ví dụ song ngữ.
-  - Chế độ **Trắc nghiệm 20 từ** tự động đánh dấu thuộc và **Danh sách từ vựng** tìm kiếm nhanh.
-- **30 Bộ đề luyện tập (60 câu/bộ đề — 1.800 câu hỏi chuẩn cấu trúc 7 Part)**:
-  - **Listening (30 câu)**: Part 1 (2 câu — tranh minh họa SVG + audio), Part 2 (7 câu — Hỏi-Đáp), Part 3 (12 câu — 4 hội thoại × 3 câu), Part 4 (9 câu — 3 bài nói × 3 câu).
-  - **Reading (30 câu)**: Part 5 (10 câu — Hoàn thành câu), Part 6 (8 câu — 2 đoạn văn × 4 câu có câu điền đoạn), Part 7 (12 câu — Đọc hiểu đoạn đơn & đoạn đôi).
-  - Đồng hồ đếm ngược 36 phút, tự động lưu bài làm dở trên trình duyệt, chấm điểm chi tiết kèm Transcript & Giải thích tiếng Việt từng câu.
-- **Lưu dữ liệu Local trên trình duyệt**:
-  - Không cần cài đặt server hay database. Toàn bộ dữ liệu được lưu tự động bằng `localStorage` trên từng trình duyệt, hỗ trợ **Xuất / Nhập file `.json`** để sao lưu.
+- **Progress Tracking Dashboard**:
+  - 90-day countdown timer, daily study streak, and estimated TOEIC scaled score (10–990: Listening 5–495 + Reading 5–495).
+  - Daily mission checklist (**20 new words** + **1 60-question practice test**).
+  - Score progression chart, Part 1–7 accuracy breakdown, and 30-day activity heatmap.
+- **Daily Vocabulary Builder (20 Words/Day — 600 TOEIC 800 Words)**:
+  - 30 themed daily decks × 20 high-frequency TOEIC business words with IPA pronunciation, part of speech, English definitions, example sentences, synonyms/collocations, and Web Speech API audio pronunciation.
+  - Three study modes: **3D Flashcards**, **20-Word Multiple-Choice Quiz**, and **Searchable Word List**.
+- **30 Practice Tests (60 Questions Each — 1,800 Total Questions, Official 7-Part Format)**:
+  - **Listening (30 Qs)**: Part 1 (2 Photographs with SVG scenes + audio), Part 2 (7 Question–Response), Part 3 (12 Short Conversations: 4 × 3 Qs), Part 4 (9 Short Talks: 3 × 3 Qs).
+  - **Reading (30 Qs)**: Part 5 (10 Incomplete Sentences), Part 6 (8 Text Completion: 2 × 4 Qs including sentence insertion), Part 7 (12 Reading Comprehension: 2 single passages + 1 double passage).
+  - 36-minute countdown timer, automatic browser save-and-resume, full Listening transcripts, and detailed English explanations for every question.
+- **Browser-Local Persistence**:
+  - Works completely offline — open `index.html` directly in any modern browser or host on GitHub Pages.
+  - Export and import `.json` backups anytime from **⚙️ Data**.
 
-## Cách sử dụng
+## Getting Started
 
-1. Mở trực tiếp file `index.html` bằng trình duyệt bất kỳ (Chrome, Edge, Safari, Firefox), hoặc bật **GitHub Pages** cho repository này.
-2. Vào mục **⚙️ Dữ liệu** ở góc dưới bên trái để đặt tên, ngày bắt đầu lộ trình 90 ngày, tốc độ giọng đọc Listening hoặc sao lưu dữ liệu.
+1. Open `index.html` directly in Chrome, Edge, Firefox, or Safari (or enable GitHub Pages on `main`).
+2. Click **⚙️ Data** in the bottom-left sidebar to customize your name, 90-day start date, target score, Listening audio speed, or export/import progress backups.

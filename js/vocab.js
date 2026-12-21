@@ -52,22 +52,22 @@ window.ToeicVocab = (function () {
         <div class="card">
           <div class="card-header" style="flex-wrap:wrap">
             <div>
-              <h2 class="card-title">📚 Mục tiêu hôm nay: ${todayCount} / 20 từ vựng mới</h2>
-              <p class="muted-text" style="margin:4px 0 0">Tổng đã thuộc: <strong>${mastered.size} / ${window.TOEIC_ALL_VOCAB.length}</strong> từ vựng TOEIC 800 (30 chủ đề × 20 từ)</p>
+              <h2 class="card-title">📚 Today's Goal: ${todayCount} / 20 New Words</h2>
+              <p class="muted-text" style="margin:4px 0 0">Total mastered: <strong>${mastered.size} / ${window.TOEIC_ALL_VOCAB.length}</strong> TOEIC 800 words (30 topics × 20 words)</p>
             </div>
-            <button class="btn btn-primary" id="openRecommendedDeck">⚡ Học bài Ngày ${recommendedDay}</button>
+            <button class="btn btn-primary" id="openRecommendedDeck">⚡ Study Day ${recommendedDay} Deck</button>
           </div>
           <div class="progress-track"><div class="progress-fill green" style="width:${Math.min(100, Math.round((todayCount / 20) * 100))}%"></div></div>
         </div>
 
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
           <div class="tabs">
-            <button class="tab-btn ${filterPhase === 'all' ? 'active' : ''}" data-phase="all">Tất cả (30 ngày)</button>
-            <button class="tab-btn ${filterPhase === '1' ? 'active' : ''}" data-phase="1">Tháng 1 (Ngày 1–10)</button>
-            <button class="tab-btn ${filterPhase === '2' ? 'active' : ''}" data-phase="2">Tháng 2 (Ngày 11–20)</button>
-            <button class="tab-btn ${filterPhase === '3' ? 'active' : ''}" data-phase="3">Tháng 3 (Ngày 21–30)</button>
+            <button class="tab-btn ${filterPhase === 'all' ? 'active' : ''}" data-phase="all">All (30 Days)</button>
+            <button class="tab-btn ${filterPhase === '1' ? 'active' : ''}" data-phase="1">Month 1 (Days 1–10)</button>
+            <button class="tab-btn ${filterPhase === '2' ? 'active' : ''}" data-phase="2">Month 2 (Days 11–20)</button>
+            <button class="tab-btn ${filterPhase === '3' ? 'active' : ''}" data-phase="3">Month 3 (Days 21–30)</button>
           </div>
-          <input type="text" id="vocabSearchInput" value="${searchQuery}" placeholder="🔍 Tìm từ vựng hoặc chủ đề..." style="padding:9px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);min-width:240px" />
+          <input type="text" id="vocabSearchInput" value="${searchQuery}" placeholder="🔍 Search word or topic..." style="padding:9px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);min-width:240px" />
         </div>
 
         <div class="deck-grid">
@@ -79,13 +79,13 @@ window.ToeicVocab = (function () {
               return `
                 <div class="deck-card ${isComplete ? 'completed' : ''}" data-day="${deck.day}">
                   <div style="display:flex;justify-content:space-between;align-items:center">
-                    <span class="deck-day-badge">${isComplete ? '✓' : '📅'} Ngày ${deck.day}</span>
-                    <span class="level-pill m${deck.phase}">Tháng ${deck.phase}</span>
+                    <span class="deck-day-badge">${isComplete ? '✓' : '📅'} Day ${deck.day}</span>
+                    <span class="level-pill m${deck.phase}">Month ${deck.phase}</span>
                   </div>
                   <strong style="font-size:14.5px;line-height:1.35">${deck.topic}</strong>
                   <div class="progress-track"><div class="progress-fill ${isComplete ? 'green' : ''}" style="width:${pct}%"></div></div>
                   <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--text-muted)">
-                    <span>${done} / ${deck.words.length} từ đã thuộc</span>
+                    <span>${done} / ${deck.words.length} mastered</span>
                     <strong>${pct}%</strong>
                   </div>
                 </div>
@@ -139,16 +139,16 @@ window.ToeicVocab = (function () {
         <div class="card">
           <div class="card-header" style="flex-wrap:wrap;margin-bottom:10px">
             <div style="display:flex;align-items:center;gap:12px">
-              <button class="btn btn-sm btn-secondary" id="backToDecksBtn">← Danh sách 30 ngày</button>
+              <button class="btn btn-sm btn-secondary" id="backToDecksBtn">← All 30 Decks</button>
               <div>
-                <h2 class="card-title">Ngày ${deck.day}: ${deck.topic}</h2>
-                <div class="muted-text" style="margin:0">Đã thuộc ${doneCount} / ${deck.words.length} từ trong bộ này</div>
+                <h2 class="card-title">Day ${deck.day}: ${deck.topic}</h2>
+                <div class="muted-text" style="margin:0">Mastered ${doneCount} / ${deck.words.length} words in this deck</div>
               </div>
             </div>
             <div class="tabs">
               <button class="tab-btn ${studyMode === 'flashcard' ? 'active' : ''}" data-mode="flashcard">🗂️ Flashcards</button>
-              <button class="tab-btn ${studyMode === 'quiz' ? 'active' : ''}" data-mode="quiz">⚡ Trắc nghiệm 20 từ</button>
-              <button class="tab-btn ${studyMode === 'list' ? 'active' : ''}" data-mode="list">📋 Danh sách từ</button>
+              <button class="tab-btn ${studyMode === 'quiz' ? 'active' : ''}" data-mode="quiz">⚡ 20-Word Quiz</button>
+              <button class="tab-btn ${studyMode === 'list' ? 'active' : ''}" data-mode="list">📋 Word List</button>
             </div>
           </div>
           <div class="progress-track"><div class="progress-fill green" style="width:${Math.round((doneCount / deck.words.length) * 100)}%"></div></div>
@@ -186,8 +186,8 @@ window.ToeicVocab = (function () {
     el.innerHTML = `
       <div class="flashcard-stage">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-          <span class="muted-text" style="margin:0">Thẻ <strong>${cardIndex + 1} / ${deck.words.length}</strong> — Nhấn vào thẻ để lật xem nghĩa</span>
-          <span class="level-pill ${isMastered ? 'm1' : 'm2'}">${isMastered ? '✓ Đã thuộc' : 'Chưa thuộc'}</span>
+          <span class="muted-text" style="margin:0">Card <strong>${cardIndex + 1} / ${deck.words.length}</strong> — Click the card to flip</span>
+          <span class="level-pill ${isMastered ? 'm1' : 'm2'}">${isMastered ? '✓ Mastered' : 'Learning'}</span>
         </div>
 
         <div class="flashcard ${isFlipped ? 'flipped' : ''}" id="flashcardEl">
@@ -195,22 +195,22 @@ window.ToeicVocab = (function () {
             <span class="fc-pos">${word.pos}</span>
             <div class="fc-word">${word.word}</div>
             <div class="fc-ipa">${word.ipa}</div>
-            <button class="btn btn-sm btn-secondary" id="speakWordBtn">🔊 Nghe phát âm</button>
-            <p class="muted-text" style="margin-top:20px;margin-bottom:0">Nhấn vào thẻ để xem nghĩa tiếng Việt & ví dụ</p>
+            <button class="btn btn-sm btn-secondary" id="speakWordBtn">🔊 Pronounce</button>
+            <p class="muted-text" style="margin-top:20px;margin-bottom:0">Click card to view definition & example</p>
           </div>
           <div class="flashcard-face flashcard-back">
             <div class="fc-meaning">${word.meaning}</div>
             <div class="fc-example">"${word.example}"</div>
-            <div class="fc-example-vi">${word.exampleVi}</div>
-            <button class="btn btn-sm btn-secondary" id="speakExampleBtn" style="margin-top:16px">🔊 Nghe câu ví dụ</button>
+            ${word.note ? `<div class="fc-example-vi">${word.note}</div>` : ''}
+            <button class="btn btn-sm btn-secondary" id="speakExampleBtn" style="margin-top:16px">🔊 Listen to Example</button>
           </div>
         </div>
 
         <div class="fc-controls">
-          <button class="btn btn-secondary" id="prevCardBtn" ${cardIndex === 0 ? 'disabled' : ''}>← Trước</button>
-          <button class="btn btn-danger-outline" id="markReviewBtn">🔄 Cần ôn lại</button>
-          <button class="btn btn-emerald" id="markMasteredBtn">✓ Đã thuộc từ này</button>
-          <button class="btn btn-secondary" id="nextCardBtn" ${cardIndex === deck.words.length - 1 ? 'disabled' : ''}>Tiếp →</button>
+          <button class="btn btn-secondary" id="prevCardBtn" ${cardIndex === 0 ? 'disabled' : ''}>← Previous</button>
+          <button class="btn btn-danger-outline" id="markReviewBtn">🔄 Review Again</button>
+          <button class="btn btn-emerald" id="markMasteredBtn">✓ Mark as Mastered</button>
+          <button class="btn btn-secondary" id="nextCardBtn" ${cardIndex === deck.words.length - 1 ? 'disabled' : ''}>Next →</button>
         </div>
       </div>
     `;
@@ -250,7 +250,7 @@ window.ToeicVocab = (function () {
     document.getElementById('markMasteredBtn').addEventListener('click', () => {
       window.ToeicStorage.markVocabMastered(word.id, true);
       window.ToeicApp.refreshBadges();
-      window.ToeicApp.toast(`Đã đánh dấu thuộc: "${word.word}"`);
+      window.ToeicApp.toast(`Marked as mastered: "${word.word}"`);
       if (cardIndex < deck.words.length - 1) {
         cardIndex++;
         isFlipped = false;
@@ -296,11 +296,11 @@ window.ToeicVocab = (function () {
       el.innerHTML = `
         <div class="card" style="text-align:center;max-width:560px;margin:0 auto;padding:34px">
           <div style="font-size:48px;margin-bottom:10px">${pct >= 80 ? '🏆' : '💪'}</div>
-          <h2 style="margin:0 0 8px">Hoàn thành bài kiểm tra 20 từ!</h2>
-          <p class="muted-text">Bạn trả lời đúng <strong>${quizScore} / ${quizQuestions.length}</strong> câu (${pct}%). Các từ trả lời đúng đã tự động được đánh dấu Đã thuộc!</p>
+          <h2 style="margin:0 0 8px">20-Word Quiz Complete!</h2>
+          <p class="muted-text">You scored <strong>${quizScore} / ${quizQuestions.length}</strong> (${pct}%). All correctly answered words have been automatically marked as Mastered!</p>
           <div style="display:flex;justify-content:center;gap:12px;margin-top:20px">
-            <button class="btn btn-primary" id="retryQuizBtn">🔄 Làm lại bài kiểm tra</button>
-            <button class="btn btn-secondary" id="goBackFlashcards">🗂️ Quay lại Flashcards</button>
+            <button class="btn btn-primary" id="retryQuizBtn">🔄 Retake Quiz</button>
+            <button class="btn btn-secondary" id="goBackFlashcards">🗂️ Back to Flashcards</button>
           </div>
         </div>
       `;
@@ -319,17 +319,17 @@ window.ToeicVocab = (function () {
     el.innerHTML = `
       <div class="card" style="max-width:660px;margin:0 auto">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-          <span class="part-banner" style="margin:0">Câu ${quizIndex + 1} / ${quizQuestions.length}</span>
-          <strong>Điểm: ${quizScore}</strong>
+          <span class="part-banner" style="margin:0">Question ${quizIndex + 1} / ${quizQuestions.length}</span>
+          <strong>Score: ${quizScore}</strong>
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px">
           <div>
             <div style="font-size:28px;font-weight:800">${q.word.word} <span style="font-size:14px;color:var(--text-muted);font-weight:600">(${q.word.pos})</span></div>
             <div style="color:var(--primary);font-size:14px;font-weight:600">${q.word.ipa}</div>
           </div>
-          <button class="btn btn-sm btn-secondary" id="quizSpeakBtn">🔊 Nghe</button>
+          <button class="btn btn-sm btn-secondary" id="quizSpeakBtn">🔊 Listen</button>
         </div>
-        <p class="muted-text">Chọn nghĩa tiếng Việt đúng nhất:</p>
+        <p class="muted-text">Choose the best definition:</p>
         <div class="options-list">
           ${q.options
             .map(
@@ -369,11 +369,11 @@ window.ToeicVocab = (function () {
         });
         document.getElementById('quizFeedback').innerHTML = `
           <div class="explanation-box" style="${isRight ? '' : 'background:var(--rose-soft);border-color:rgba(239,68,68,0.3)'}">
-            <strong>${isRight ? '✅ Chính xác!' : '❌ Chưa chính xác.'}</strong><br/>
-            <em>"${q.word.example}"</em> — ${q.word.exampleVi}
+            <strong>${isRight ? '✅ Correct!' : '❌ Incorrect.'}</strong><br/>
+            <em>"${q.word.example}"</em>
           </div>
           <div style="margin-top:14px;text-align:right">
-            <button class="btn btn-primary" id="nextQuizQBtn">${quizIndex === quizQuestions.length - 1 ? 'Xem kết quả' : 'Câu tiếp theo →'}</button>
+            <button class="btn btn-primary" id="nextQuizQBtn">${quizIndex === quizQuestions.length - 1 ? 'View Results' : 'Next Question →'}</button>
           </div>
         `;
         document.getElementById('nextQuizQBtn').addEventListener('click', () => {
@@ -391,11 +391,11 @@ window.ToeicVocab = (function () {
           <thead>
             <tr>
               <th>#</th>
-              <th>Từ vựng</th>
-              <th>Phát âm</th>
-              <th>Nghĩa tiếng Việt</th>
-              <th>Ví dụ</th>
-              <th>Trạng thái</th>
+              <th>Word</th>
+              <th>Pronunciation</th>
+              <th>Definition</th>
+              <th>Example</th>
+              <th>Status</th>
             </tr>
           </thead>
           <tbody>
@@ -412,11 +412,11 @@ window.ToeicVocab = (function () {
                     <td><strong>${w.meaning}</strong></td>
                     <td>
                       <div>${w.example}</div>
-                      <div class="muted-text" style="margin:0">${w.exampleVi}</div>
+                      ${w.note ? `<div class="muted-text" style="margin:0">${w.note}</div>` : ''}
                     </td>
                     <td>
                       <button class="btn btn-sm ${isDone ? 'btn-emerald' : 'btn-secondary'} toggle-master-btn" data-id="${w.id}" data-done="${isDone ? '1' : '0'}">
-                        ${isDone ? '✓ Đã thuộc' : 'Đánh dấu thuộc'}
+                        ${isDone ? '✓ Mastered' : 'Mark Mastered'}
                       </button>
                     </td>
                   </tr>

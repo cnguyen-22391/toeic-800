@@ -1,13 +1,13 @@
 // TOEIC 30 Practice Tests Directory & 60-Question Exam Simulator (Parts 1–7)
 window.ToeicExam = (function () {
   const PART_LABELS = {
-    1: 'Part 1: Photographs (Mô tả tranh)',
-    2: 'Part 2: Question–Response (Hỏi–Đáp)',
-    3: 'Part 3: Short Conversations (Hội thoại ngắn)',
-    4: 'Part 4: Short Talks (Bài nói ngắn)',
-    5: 'Part 5: Incomplete Sentences (Hoàn thành câu)',
-    6: 'Part 6: Text Completion (Hoàn thành đoạn văn)',
-    7: 'Part 7: Reading Comprehension (Đọc hiểu)'
+    1: 'Part 1: Photographs',
+    2: 'Part 2: Question–Response',
+    3: 'Part 3: Short Conversations',
+    4: 'Part 4: Short Talks',
+    5: 'Part 5: Incomplete Sentences',
+    6: 'Part 6: Text Completion',
+    7: 'Part 7: Reading Comprehension'
   };
 
   let mode = 'list'; // 'list' | 'taking' | 'review'
@@ -64,12 +64,12 @@ window.ToeicExam = (function () {
           <div class="card" style="border-color:var(--primary);background:var(--primary-soft)">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
               <div>
-                <strong>⏸️ Bạn đang làm dở Bộ đề #${String(inProg.testId).padStart(2, '0')}</strong>
-                <div class="muted-text" style="margin:2px 0 0">Đã trả lời ${Object.keys(inProg.answers || {}).length} / 60 câu • Còn ${formatTime(inProg.remainingSec || 0)}</div>
+                <strong>⏸️ Unfinished Test: Practice Test #${String(inProg.testId).padStart(2, '0')}</strong>
+                <div class="muted-text" style="margin:2px 0 0">Answered ${Object.keys(inProg.answers || {}).length} / 60 questions • ${formatTime(inProg.remainingSec || 0)} left</div>
               </div>
               <div style="display:flex;gap:8px">
-                <button class="btn btn-primary btn-sm" id="resumeInProgBtn">▶ Tiếp tục làm bài</button>
-                <button class="btn btn-secondary btn-sm" id="discardInProgBtn">Bỏ bài dở</button>
+                <button class="btn btn-primary btn-sm" id="resumeInProgBtn">▶ Resume Test</button>
+                <button class="btn btn-secondary btn-sm" id="discardInProgBtn">Discard</button>
               </div>
             </div>
           </div>
@@ -80,14 +80,14 @@ window.ToeicExam = (function () {
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
             <div>
-              <h2 class="card-title">📝 30 Bộ đề luyện tập TOEIC (60 câu / đề — Chuẩn 7 Part)</h2>
-              <p class="muted-text" style="margin:4px 0 0">Mỗi bộ đề gồm 30 câu Listening (Part 1–4 có audio Web Speech) + 30 câu Reading (Part 5–7) • Thời gian chuẩn: 36 phút • Chấm điểm quy đổi thang 990.</p>
+              <h2 class="card-title">📝 30 TOEIC Practice Tests (60 Questions Each — Official 7-Part Format)</h2>
+              <p class="muted-text" style="margin:4px 0 0">Each test includes 30 Listening questions (Parts 1–4 with Web Speech audio) + 30 Reading questions (Parts 5–7) • 36 mins • Scaled to 990.</p>
             </div>
             <div class="tabs">
-              <button class="tab-btn ${phaseFilter === 'all' ? 'active' : ''}" data-phase="all">Tất cả (30)</button>
-              <button class="tab-btn ${phaseFilter === '1' ? 'active' : ''}" data-phase="1">Tháng 1 (Đề 1–10)</button>
-              <button class="tab-btn ${phaseFilter === '2' ? 'active' : ''}" data-phase="2">Tháng 2 (Đề 11–20)</button>
-              <button class="tab-btn ${phaseFilter === '3' ? 'active' : ''}" data-phase="3">Tháng 3 (Đề 21–30)</button>
+              <button class="tab-btn ${phaseFilter === 'all' ? 'active' : ''}" data-phase="all">All (30)</button>
+              <button class="tab-btn ${phaseFilter === '1' ? 'active' : ''}" data-phase="1">Month 1 (#01–#10)</button>
+              <button class="tab-btn ${phaseFilter === '2' ? 'active' : ''}" data-phase="2">Month 2 (#11–#20)</button>
+              <button class="tab-btn ${phaseFilter === '3' ? 'active' : ''}" data-phase="3">Month 3 (#21–#30)</button>
             </div>
           </div>
         </div>
@@ -100,23 +100,23 @@ window.ToeicExam = (function () {
               return `
                 <div class="test-card">
                   <div style="display:flex;justify-content:space-between;align-items:center">
-                    <span class="level-pill m${test.phase}">Tháng ${test.phase} • ${test.targetBand}</span>
-                    ${done ? `<span style="font-size:12px;font-weight:700;color:var(--emerald)">✓ Đã làm (${res.attempts.length} lần)</span>` : '<span class="muted-text" style="margin:0;font-size:12px">Chưa làm</span>'}
+                    <span class="level-pill m${test.phase}">Month ${test.phase} • ${test.targetBand}</span>
+                    ${done ? `<span style="font-size:12px;font-weight:700;color:var(--emerald)">✓ Done (${res.attempts.length}x)</span>` : '<span class="muted-text" style="margin:0;font-size:12px">Not started</span>'}
                   </div>
                   <div>
                     <h3 style="margin:0 0 4px;font-size:16px">${test.title}</h3>
                     <div class="muted-text" style="margin:0">${test.theme}</div>
                   </div>
                   <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--text-muted);padding:8px 10px;background:var(--surface-alt);border-radius:8px">
-                    <span>📋 60 câu (P1–P7)</span>
-                    <span>⏱️ 36 phút</span>
-                    <span>🏆 ${done ? res.bestScore + 'đ' : '--'}</span>
+                    <span>📋 60 Qs (P1–P7)</span>
+                    <span>⏱️ 36 mins</span>
+                    <span>🏆 ${done ? res.bestScore + ' pts' : '--'}</span>
                   </div>
                   <div style="display:flex;gap:8px;margin-top:auto">
                     <button class="btn btn-primary btn-sm start-test-btn" style="flex:1" data-id="${test.id}">
-                      ${done ? '🔄 Làm lại' : '▶ Bắt đầu thi'}
+                      ${done ? '🔄 Retake' : '▶ Start Test'}
                     </button>
-                    ${done ? `<button class="btn btn-secondary btn-sm review-last-btn" data-id="${test.id}">Xem đáp án</button>` : ''}
+                    ${done ? `<button class="btn btn-secondary btn-sm review-last-btn" data-id="${test.id}">Review</button>` : ''}
                   </div>
                 </div>
               `;
@@ -221,7 +221,7 @@ window.ToeicExam = (function () {
       if (remainingSec % 15 === 0) persistProgress();
       if (remainingSec <= 0) {
         stopTimer();
-        window.ToeicApp.toast('Hết giờ làm bài! Hệ thống đang chấm điểm...');
+        window.ToeicApp.toast('Time is up! Grading your test...');
         submitExam();
       }
     }, 1000);
@@ -236,12 +236,12 @@ window.ToeicExam = (function () {
 
   function playQuestionAudio(q, statusEl) {
     if (!window.ToeicSpeech.supported) {
-      window.ToeicApp.toast('Trình duyệt không hỗ trợ Web Speech API. Bạn có thể bật Transcript để luyện tập.');
+      window.ToeicApp.toast('Web Speech API is not supported in this browser. Toggle Transcript to practice.');
       return;
     }
-    if (statusEl) statusEl.textContent = '🔊 Đang phát âm thanh...';
+    if (statusEl) statusEl.textContent = '🔊 Playing audio...';
     const done = () => {
-      if (statusEl) statusEl.textContent = '✓ Đã phát xong — Nhấn để nghe lại';
+      if (statusEl) statusEl.textContent = '✓ Finished — Click to replay';
     };
 
     if (q.part === 1) {
@@ -283,12 +283,12 @@ window.ToeicExam = (function () {
         <div class="exam-header-bar">
           <div>
             <strong>${activeTest.title}: ${activeTest.theme}</strong>
-            <div class="muted-text" style="margin:0">Đã trả lời: <strong>${answeredCount} / 60</strong> • Câu hiện tại: <strong>#${q.num}</strong></div>
+            <div class="muted-text" style="margin:0">Answered: <strong>${answeredCount} / 60</strong> • Current: <strong>Q${q.num}</strong></div>
           </div>
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
             <div class="timer-box ${remainingSec <= 300 ? 'warning' : ''}" id="examTimerDisplay">${formatTime(remainingSec)}</div>
-            <button class="btn btn-secondary btn-sm" id="pauseExamBtn">⏸️ Tạm lưu</button>
-            <button class="btn btn-emerald btn-sm" id="submitExamBtn">✓ Nộp bài (${answeredCount}/60)</button>
+            <button class="btn btn-secondary btn-sm" id="pauseExamBtn">⏸️ Save & Exit</button>
+            <button class="btn btn-emerald btn-sm" id="submitExamBtn">✓ Submit (${answeredCount}/60)</button>
           </div>
         </div>
 
@@ -296,7 +296,7 @@ window.ToeicExam = (function () {
           <div class="question-card">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
               <span class="part-banner" style="margin:0">${PART_LABELS[q.part]} ${q.groupRange ? `• ${q.groupRange}` : ''}</span>
-              <span class="muted-text" style="margin:0">Câu ${q.num} / 60</span>
+              <span class="muted-text" style="margin:0">Question ${q.num} / 60</span>
             </div>
 
             ${
@@ -309,10 +309,10 @@ window.ToeicExam = (function () {
               isListening
                 ? `
               <div class="audio-player-bar">
-                <button class="btn btn-primary btn-sm" id="playAudioBtn">🔊 Nghe Audio (Part ${q.part})</button>
-                <button class="btn btn-secondary btn-sm" id="stopAudioBtn">⏹ Dừng</button>
-                <button class="btn btn-ghost btn-sm" id="toggleTranscriptBtn">${showLiveTranscript ? '🙈 Ẩn Transcript' : '📄 Hiện Transcript (Luyện nghe)'}</button>
-                <span class="muted-text" id="audioStatusText" style="margin:0;margin-left:auto">Sẵn sàng phát</span>
+                <button class="btn btn-primary btn-sm" id="playAudioBtn">🔊 Play Audio (Part ${q.part})</button>
+                <button class="btn btn-secondary btn-sm" id="stopAudioBtn">⏹ Stop</button>
+                <button class="btn btn-ghost btn-sm" id="toggleTranscriptBtn">${showLiveTranscript ? '🙈 Hide Transcript' : '📄 Show Transcript (Practice)'}</button>
+                <span class="muted-text" id="audioStatusText" style="margin:0;margin-left:auto">Ready to play</span>
               </div>
               ${showLiveTranscript ? `<div class="transcript-box"><strong>Transcript:</strong>\n${q.transcript}</div>` : ''}
             `
@@ -341,7 +341,7 @@ window.ToeicExam = (function () {
             }
 
             <div style="font-size:16px;font-weight:700;margin-top:8px">
-              Câu ${q.num}. ${q.question || q.prompt}
+              Q${q.num}. ${q.question || q.prompt}
             </div>
 
             <div class="options-list">
@@ -359,13 +359,13 @@ window.ToeicExam = (function () {
             </div>
 
             <div style="display:flex;justify-content:space-between;margin-top:22px;padding-top:16px;border-top:1px solid var(--border)">
-              <button class="btn btn-secondary" id="prevQBtn" ${currentIndex === 0 ? 'disabled' : ''}>← Câu trước</button>
-              <button class="btn btn-primary" id="nextQBtn" ${currentIndex === activeTest.questions.length - 1 ? 'disabled' : ''}>Câu tiếp →</button>
+              <button class="btn btn-secondary" id="prevQBtn" ${currentIndex === 0 ? 'disabled' : ''}>← Previous</button>
+              <button class="btn btn-primary" id="nextQBtn" ${currentIndex === activeTest.questions.length - 1 ? 'disabled' : ''}>Next →</button>
             </div>
           </div>
 
           <aside class="q-palette">
-            <strong style="font-size:14px">Bảng câu hỏi (60 câu)</strong>
+            <strong style="font-size:14px">Question Navigator (60 Qs)</strong>
             <div class="muted-text" style="margin:4px 0 8px;font-size:12px">Listening: 1–30 • Reading: 31–60</div>
             <div class="q-palette-grid">
               ${activeTest.questions
@@ -393,7 +393,7 @@ window.ToeicExam = (function () {
     if (stopBtn) {
       stopBtn.addEventListener('click', () => {
         window.ToeicSpeech.stop();
-        if (audioStatus) audioStatus.textContent = 'Đã dừng âm thanh';
+        if (audioStatus) audioStatus.textContent = 'Audio stopped';
       });
     }
     const trBtn = document.getElementById('toggleTranscriptBtn');
@@ -444,14 +444,14 @@ window.ToeicExam = (function () {
       window.ToeicSpeech.stop();
       persistProgress();
       mode = 'list';
-      window.ToeicApp.toast('Đã lưu tiến độ làm bài vào trình duyệt!');
+      window.ToeicApp.toast('Test progress saved in your browser!');
       renderTestList(container);
     });
 
     document.getElementById('submitExamBtn').addEventListener('click', () => {
       const unanswered = 60 - Object.keys(answers).length;
       if (unanswered > 0) {
-        const ok = confirm(`Bạn còn ${unanswered} câu chưa chọn đáp án. Bạn có chắc muốn nộp bài ngay bây giờ?`);
+        const ok = confirm(`You still have ${unanswered} unanswered question(s). Submit now?`);
         if (!ok) return;
       }
       submitExam();
@@ -522,12 +522,12 @@ window.ToeicExam = (function () {
         <!-- Score Summary Banner -->
         <div class="hero-banner">
           <div>
-            <h2>🏆 Kết quả ${activeTest.title}: ${lastResult.totalScore} / 990 điểm</h2>
-            <p>Đúng <strong>${lastResult.correct} / ${lastResult.total}</strong> câu • Listening: <strong>${lastResult.listeningScore}</strong> (${lastResult.listeningCorrect}/30) • Reading: <strong>${lastResult.readingScore}</strong> (${lastResult.readingCorrect}/30)</p>
+            <h2>🏆 ${activeTest.title} Score: ${lastResult.totalScore} / 990</h2>
+            <p>Correct: <strong>${lastResult.correct} / ${lastResult.total}</strong> • Listening: <strong>${lastResult.listeningScore}</strong> (${lastResult.listeningCorrect}/30) • Reading: <strong>${lastResult.readingScore}</strong> (${lastResult.readingCorrect}/30)</p>
           </div>
           <div class="hero-actions">
-            <button class="btn hero-btn-white" id="backToTestsBtn">← Danh sách 30 đề</button>
-            <button class="btn hero-btn-glass" id="retakeExamBtn">🔄 Làm lại đề này</button>
+            <button class="btn hero-btn-white" id="backToTestsBtn">← All 30 Tests</button>
+            <button class="btn hero-btn-glass" id="retakeExamBtn">🔄 Retake Test</button>
           </div>
         </div>
 
@@ -537,7 +537,7 @@ window.ToeicExam = (function () {
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
               <span class="part-banner" style="margin:0">${PART_LABELS[q.part]}</span>
               <span class="level-pill ${isCorrect ? 'm1' : ''}" style="${isCorrect ? '' : 'background:var(--rose-soft);color:var(--rose)'}">
-                ${isCorrect ? '✓ Trả lời đúng' : userAns === undefined ? '○ Chưa trả lời' : '✕ Trả lời sai'}
+                ${isCorrect ? '✓ Correct' : userAns === undefined ? '○ Unanswered' : '✕ Incorrect'}
               </span>
             </div>
 
@@ -547,8 +547,8 @@ window.ToeicExam = (function () {
               q.section === 'listening'
                 ? `
               <div class="audio-player-bar">
-                <button class="btn btn-primary btn-sm" id="reviewPlayAudio">🔊 Nghe lại Audio</button>
-                <button class="btn btn-secondary btn-sm" id="reviewStopAudio">⏹ Dừng</button>
+                <button class="btn btn-primary btn-sm" id="reviewPlayAudio">🔊 Replay Audio</button>
+                <button class="btn btn-secondary btn-sm" id="reviewStopAudio">⏹ Stop</button>
               </div>
               <div class="transcript-box"><strong>📄 Transcript:</strong>\n${q.transcript}</div>
             `
@@ -566,7 +566,7 @@ window.ToeicExam = (function () {
             }
 
             <div style="font-size:16px;font-weight:700;margin-top:12px">
-              Câu ${q.num}. ${q.question || q.prompt}
+              Q${q.num}. ${q.question || q.prompt}
             </div>
 
             <div class="options-list">
@@ -586,19 +586,19 @@ window.ToeicExam = (function () {
             </div>
 
             <div class="explanation-box">
-              <strong>💡 Giải thích chi tiết (Đáp án ${String.fromCharCode(65 + q.answer)}):</strong><br/>
+              <strong>💡 Explanation (Answer ${String.fromCharCode(65 + q.answer)}):</strong><br/>
               ${q.explanation}
             </div>
 
             <div style="display:flex;justify-content:space-between;margin-top:20px;padding-top:14px;border-top:1px solid var(--border)">
-              <button class="btn btn-secondary" id="revPrevBtn" ${currentIndex === 0 ? 'disabled' : ''}>← Câu trước</button>
-              <button class="btn btn-primary" id="revNextBtn" ${currentIndex === activeTest.questions.length - 1 ? 'disabled' : ''}>Câu tiếp →</button>
+              <button class="btn btn-secondary" id="revPrevBtn" ${currentIndex === 0 ? 'disabled' : ''}>← Previous</button>
+              <button class="btn btn-primary" id="revNextBtn" ${currentIndex === activeTest.questions.length - 1 ? 'disabled' : ''}>Next →</button>
             </div>
           </div>
 
           <aside class="q-palette">
-            <strong style="font-size:14px">Chữa bài chi tiết (60 câu)</strong>
-            <div class="muted-text" style="margin:4px 0 8px;font-size:12px">Xanh: Đúng • Đỏ: Sai / Bỏ trống</div>
+            <strong style="font-size:14px">Answer Key & Review (60 Qs)</strong>
+            <div class="muted-text" style="margin:4px 0 8px;font-size:12px">Green: Correct • Red: Wrong / Skipped</div>
             <div class="q-palette-grid">
               ${activeTest.questions
                 .map((item, idx) => {

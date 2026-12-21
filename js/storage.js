@@ -14,7 +14,7 @@ window.ToeicStorage = (function () {
     return {
       version: 1,
       settings: {
-        userName: 'Học viên TOEIC 800',
+        userName: 'TOEIC 800 Learner',
         startDate: todayStr(),
         targetScore: 800,
         targetDays: 90,
@@ -287,7 +287,7 @@ window.ToeicStorage = (function () {
       try {
         const parsed = JSON.parse(reader.result);
         if (!parsed || typeof parsed !== 'object' || !parsed.settings) {
-          throw new Error('File không đúng định dạng TOEIC 800.');
+          throw new Error('Invalid TOEIC 800 backup file format.');
         }
         save(parsed);
         if (onSuccess) onSuccess(parsed);

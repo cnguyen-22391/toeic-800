@@ -16,19 +16,19 @@ Special Offer: Sign up before {date} and receive your first two weeks completely
         q: 'What is a key benefit of {company} Workspace?',
         opts: ['Free downtown parking for all members.', 'Flexible memberships without a long-term lease.', 'Complimentary lunch every weekday.', 'On-site accounting consultants.'],
         ans: 1,
-        exp: 'Đoạn mở đầu nêu rõ: không gian làm việc hiện đại không cần hợp đồng thuê dài hạn ("without a long-term commercial lease").'
+        exp: 'The opening line highlights a modern office "without a long-term commercial lease."'
       },
       {
         q: 'What is included with the Dedicated Desk Plan?',
         opts: ['A private suite for six people.', 'Lockable storage and meeting room hours.', 'Free overnight courier delivery.', 'Two months of free rent.'],
         ans: 1,
-        exp: 'Gói Dedicated Desk ($269/tháng) bao gồm tủ khóa và 4 giờ phòng họp ("lockable storage + 4 hours of meeting room credits").'
+        exp: 'The Dedicated Desk Plan ($269/month) includes lockable storage and 4 hours of meeting room credits.'
       },
       {
         q: 'How can someone receive two free weeks?',
         opts: ['By referring a colleague.', 'By registering before {date}.', 'By paying a full year upfront.', 'By attending a Friday seminar.'],
         ans: 1,
-        exp: 'Ưu đãi đặc biệt: đăng ký trước {date} để nhận 2 tuần miễn phí.'
+        exp: 'The Special Offer states that signing up before {date} grants the first two weeks free.'
       }
     ]
   },
@@ -44,19 +44,19 @@ Rachel (9:19 A.M.): You’re a lifesaver, Daniel! Let’s meet at the registrati
         q: 'Why is the catering truck running late?',
         opts: ['They went to the wrong hall.', 'They were delayed by highway traffic.', 'Their refrigerator malfunctioned.', 'They forgot the coffee urns.'],
         ans: 1,
-        exp: 'Marcus nói xe catering bị kẹt xe trên đường cao tốc ("stuck in highway traffic").'
+        exp: 'Marcus says the catering truck "got stuck in highway traffic."'
       },
       {
         q: 'At 9:19 A.M., what does Rachel mean when she writes, "You’re a lifesaver, Daniel!"?',
         opts: ['Daniel helped save them valuable setup time.', 'Daniel called an ambulance for a guest.', 'Daniel drove the catering truck himself.', 'Daniel fixed the registration computers.'],
         ans: 0,
-        exp: 'Câu hỏi ngụ ý (Implied Meaning): Daniel đã chuẩn bị sẵn khăn trải bàn và tài liệu giúp đội tiết kiệm thời gian quý báu.'
+        exp: 'Implied meaning: Daniel already prepared the tablecloths and agendas, saving the team valuable setup time.'
       },
       {
         q: 'What will the team do at 9:35 A.M.?',
         opts: ['Begin the keynote speech.', 'Open Hall B to attendees.', 'Gather at the registration table.', 'Call {company} to cancel.'],
         ans: 2,
-        exp: 'Rachel hẹn cả nhóm gặp nhau tại bàn đăng ký lúc 9:35 ("meet at the registration table at 9:35").'
+        exp: 'Rachel writes: "Let’s meet at the registration table at 9:35."'
       }
     ]
   },
@@ -72,19 +72,19 @@ Please note that the shuttle stop at North Rail Station has moved from Exit 2 to
         q: 'What is the main purpose of the notice?',
         opts: ['To announce increased shuttle frequency and a stop change.', 'To cancel the Route B commuter shuttle.', 'To charge employees a monthly bus fee.', 'To hire licensed shuttle drivers.'],
         ans: 0,
-        exp: 'Thông báo tăng tần suất xe đưa đón (từ 25 phút lên 15 phút/chuyến) và đổi điểm đón.'
+        exp: 'The notice announces higher shuttle frequency (every 15 mins) and a pickup stop relocation.'
       },
       {
         q: 'Why did the North Rail Station pickup point move to Exit 4?',
         opts: ['Exit 2 was too far from the train.', 'Sidewalk repairs are underway.', 'More parking spaces were needed.', 'The train line closed permanently.'],
         ans: 1,
-        exp: 'Điểm đón dời sang lối ra số 4 do thành phố đang sửa vỉa hè ("due to municipal sidewalk repairs").'
+        exp: 'The stop moved from Exit 2 to Exit 4 "due to municipal sidewalk repairs."'
       },
       {
         q: 'What is required when boarding the shuttle?',
         opts: ['A paper bus ticket.', 'A company ID badge.', 'A seat reservation.', 'A supervisor’s signature.'],
         ans: 1,
-        exp: 'Nhân viên phải quẹt thẻ ID công ty khi lên xe ("tap their company ID badge").'
+        exp: 'Employees must "tap their company ID badge when boarding."'
       }
     ]
   },
@@ -98,19 +98,19 @@ Please note that the shuttle stop at North Rail Station has moved from Exit 2 to
         q: 'What is {company} Retail planning to do by December?',
         opts: ['Open twelve new retail stores.', 'Transition most urban delivery vans to electric vehicles.', 'Raise online shipping fees.', 'Relocate its headquarters to {city}.'],
         ans: 1,
-        exp: 'Công ty sẽ thay 60% xe tải giao hàng đô thị bằng xe điện không phát thải trước tháng 12.'
+        exp: 'The article reports that {company} Retail will replace 60% of urban delivery vans with electric vehicles by December.'
       },
       {
         q: 'How much does the company expect to save on fuel each year?',
         opts: ['$60,000', '$120,000', '$310,000', '$2.4 million'],
         ans: 2,
-        exp: 'Sáng kiến dự kiến giúp tiết kiệm 310.000 đô la chi phí nhiên liệu hàng năm.'
+        exp: 'The initiative is expected to cut annual fuel expenditures by $310,000.'
       },
       {
         q: 'What will be installed at the Eastside warehouse next month?',
         opts: ['Automated packing robots.', 'Solar-powered charging bays.', 'A new customer showroom.', 'Extra cold-storage rooms.'],
         ans: 1,
-        exp: '12 trạm sạc dùng năng lượng mặt trời sẽ được lắp đặt tại kho Eastside tháng tới.'
+        exp: 'Twelve solar-powered charging bays will be installed at the Eastside warehouse next month.'
       }
     ]
   }
@@ -139,25 +139,25 @@ Olivia Grant, Director of Human Resources`,
         q: 'When must employees submit their self-evaluations?',
         opts: ['By November 12', 'By November 15', 'By November 26', 'By December 3'],
         ans: 0,
-        exp: 'Hạn nộp tự đánh giá của nhân viên là ngày 12/11 ("due in the HR portal by November 12").'
+        exp: 'Employee self-evaluations are "due in the HR portal by November 12."'
       },
       {
         q: 'What are managers asked to identify during the one-on-one meeting?',
         opts: ['Upcoming vacation dates.', 'Two professional development goals for next year.', 'Candidates for team transfers.', 'New office equipment needs.'],
         ans: 1,
-        exp: 'Quản lý cần xác định hai mục tiêu phát triển nghề nghiệp cụ thể cho năm tới.'
+        exp: 'Managers should identify "two concrete professional development goals for next year."'
       },
       {
         q: 'Which employees are exempt from a formal rating this cycle?',
         opts: ['Part-time contractors.', 'Managers in the {city} branch.', 'Employees hired after September 1.', 'Staff scheduled to retire in December.'],
         ans: 2,
-        exp: 'Nhân viên mới gia nhập sau ngày 1/9 không cần chấm điểm chính thức kỳ này.'
+        exp: 'Newly hired employees who joined after September 1 do not need a formal rating this cycle.'
       },
       {
         q: 'In which position marked [1], [2], [3], or [4] does the following sentence best belong? "A copy of the updated rating rubric is attached to this email for your reference."',
         opts: ['[1]', '[2]', '[3]', '[4]'],
         ans: 3,
-        exp: 'Câu điền đoạn nhắc đến tài liệu tham khảo/mẫu đánh giá → đặt ở [4] ngay trước câu "nếu cần trợ giúp truy cập mẫu đánh giá" là tự nhiên nhất.'
+        exp: 'Sentence insertion: placing the attached rubric sentence at [4] smoothly precedes the note about help accessing appraisal templates.'
       }
     ]
   },
@@ -180,25 +180,25 @@ Companies must commit to a minimum of 25 room nights per calendar year across al
         q: 'Who is the {company} Executive Stay program intended for?',
         opts: ['Tourists visiting on weekends.', 'Frequent corporate travelers.', 'Airline flight crews.', 'Event catering vendors.'],
         ans: 1,
-        exp: 'Chương trình thiết kế riêng cho khách đi công tác thường xuyên ("frequent business travelers").'
+        exp: 'The page states it is "Designed for frequent business travelers visiting {city}."'
       },
       {
         q: 'Which of the following is NOT listed as a member benefit?',
         opts: ['Complimentary hot breakfast.', 'Late checkout until 3:00 P.M.', 'Free airport limousine transfer.', '18% discount on room rates.'],
         ans: 2,
-        exp: 'Câu hỏi NOT: Xe limousine đưa đón sân bay miễn phí KHÔNG được nhắc đến trong danh sách quyền lợi.'
+        exp: 'Free airport limousine transfer is NOT listed among the member benefits.'
       },
       {
         q: 'What is required for a company to enroll?',
         opts: ['Paying an annual $500 membership fee.', 'Booking at least 25 room nights per year.', 'Having headquarters in {city}.', 'Using a specific corporate credit card.'],
         ans: 1,
-        exp: 'Công ty phải cam kết tối thiểu 25 đêm phòng mỗi năm ("minimum of 25 room nights per calendar year").'
+        exp: 'Companies must commit to "a minimum of 25 room nights per calendar year."'
       },
       {
         q: 'What can be inferred about corporate billing under this program?',
         opts: ['Employees must always pay in cash.', 'Multiple stays can be combined onto one monthly bill.', 'Discounts apply only in winter.', 'Receipts are mailed once a year.'],
         ans: 1,
-        exp: 'Hóa đơn có thể gộp thành một bảng kê công ty hàng tháng để kế toán dễ xử lý.'
+        exp: 'Invoices can be consolidated into a single monthly corporate statement.'
       }
     ]
   },
@@ -216,25 +216,25 @@ All 45 DataPulse engineers will join {company}’s R&D division and remain based
         q: 'What is the main topic of the press release?',
         opts: ['The launch of a new retail store.', 'The acquisition of an analytics software firm.', 'The relocation of a company headquarters.', 'The retirement of a chief executive.'],
         ans: 1,
-        exp: 'Thông cáo báo chí công bố việc {company} mua lại DataPulse Analytics.'
+        exp: 'The release announces {company} Cloud Systems’ acquisition of DataPulse Analytics.'
       },
       {
         q: 'What problem does DataPulse’s software help retailers solve?',
         opts: ['Slow website loading speeds.', 'Overstocking and inventory shortages.', 'High employee turnover.', 'Credit card processing fees.'],
         ans: 1,
-        exp: 'CEO nhấn mạnh phần mềm giúp nhà bán lẻ tránh tồn kho quá mức hoặc thiếu hàng đột ngột.'
+        exp: 'The CEO notes retailers lose millions each year to overstocking or sudden shortages.'
       },
       {
         q: 'What will happen to DataPulse’s 45 engineers?',
         opts: ['They will transfer to overseas offices.', 'They will stay in {city} as part of {company}’s R&D team.', 'They will become independent contractors.', 'They will manage customer support lines.'],
         ans: 1,
-        exp: 'Cả 45 kỹ sư gia nhập bộ phận R&D của {company} và vẫn làm việc tại văn phòng {city} hiện tại.'
+        exp: 'All 45 engineers will join {company}’s R&D division and remain at their current {city} office.'
       },
       {
         q: 'What is assured to current DataPulse customers?',
         opts: ['A 50% refund on annual plans.', 'Uninterrupted service and free integrated updates in Q2.', 'Free hardware scanners.', 'A new account number next week.'],
         ans: 1,
-        exp: 'Khách hàng hiện tại không bị gián đoạn dịch vụ và nhận tính năng tích hợp miễn phí vào quý 2.'
+        exp: 'Existing subscribers will have uninterrupted service and free integrated updates in Q2.'
       }
     ]
   }
@@ -278,31 +278,31 @@ Kenji Tanaka, Office Manager`,
         q: 'When is payment originally due according to the invoice?',
         opts: ['October 8', 'October 18', 'November 3', 'November 30'],
         ans: 2,
-        exp: 'Ngày hóa đơn là 4/10 với điều khoản Net 30 Days (thanh toán trong 30 ngày) → hạn là 3/11.'
+        exp: 'The invoice date is October 4 with "Net 30 Days" terms, making payment due November 3.'
       },
       {
         q: 'How many Standing Desk Converters were actually delivered on October 7?',
         opts: ['2', '4', '6', '12'],
         ans: 1,
-        exp: 'Trong email, Kenji nói họ chỉ nhận được 4 chiếc thay vì 6 chiếc ("only received 4 Standing Desk Converters").'
+        exp: 'In the email, Mr. Tanaka writes they "only received 4 Standing Desk Converters."'
       },
       {
         q: 'Why does Mr. Tanaka request a revised invoice?',
         opts: ['The 10% bulk discount was missing.', 'Two chairs arrived damaged.', 'The $150 assembly fee was supposed to be waived.', 'The unit price of the chairs increased.'],
         ans: 2,
-        exp: 'Đại diện tài khoản Sarah Cho đã miễn phí lắp ráp 150 đô la theo chương trình khuyến mãi tháng 10.'
+        exp: 'Account representative Sarah Cho waived the $150 assembly fee under an October promotion.'
       },
       {
         q: 'Who is Sarah Cho?',
         opts: ['A delivery driver.', 'An account representative at {company}.', 'The CEO of Summit Design Studio.', 'An external auditor.'],
         ans: 1,
-        exp: 'Email nêu rõ: "our account representative, Sarah Cho" (đại diện tài khoản của nhà cung cấp).'
+        exp: 'The email identifies Sarah Cho as "our account representative" at {company}.'
       },
       {
         q: 'What does Mr. Tanaka indicate about paying for the backordered converters?',
         opts: ['He wants to cancel the remaining two units.', 'He will pay for all six once the last two are delivered.', 'He already paid for them by credit card.', 'He wants a 50% discount on them.'],
         ans: 1,
-        exp: 'Ông ấy sẵn sàng thanh toán đủ cả 6 chiếc ngay khi 2 chiếc còn thiếu được giao.'
+        exp: 'He states they are happy to pay for all 6 converters once the backordered units arrive.'
       }
     ]
   },
@@ -338,31 +338,31 @@ Linh Nguyen`,
         q: 'Which session does Ms. Nguyen want to switch to?',
         opts: ['Remote Team Culture', 'AI in Supply Chains', 'Cybersecurity Essentials', 'Sustainable Packaging'],
         ans: 1,
-        exp: 'Quản lý yêu cầu cô ấy tham dự buổi nói chuyện về Chuỗi cung ứng (AI in Supply Chains) thay vì buổi của Mark Ellis.'
+        exp: 'Her manager asked her to attend the "AI in Supply Chains" talk instead of Mark Ellis’s session.'
       },
       {
         q: 'In which room will Ms. Nguyen’s newly requested 1:00 P.M. session take place?',
         opts: ['Hall A', 'Hall B', 'Hall C', 'Grand Ballroom'],
         ans: 0,
-        exp: 'Đối chiếu Tài liệu 1: buổi "AI in Supply Chains" diễn ra tại Hall A.'
+        exp: 'Cross-referencing Document 1: "AI in Supply Chains" takes place in Hall A.'
       },
       {
         q: 'What is true about the session Ms. Nguyen wants to attend?',
         opts: ['It is led by David Park.', 'It will be recorded and shared online.', 'It starts at 2:15 P.M.', 'It is held on the Rooftop Terrace.'],
         ans: 1,
-        exp: 'Ghi chú ở Tài liệu 1: Tất cả các phiên ở Hall A đều được ghi hình và tải lên cổng thông tin trong vòng 48 giờ.'
+        exp: 'The footnote in Document 1 states all Hall A sessions will be recorded and uploaded within 48 hours.'
       },
       {
         q: 'Why will Ms. Nguyen skip the Networking Reception?',
         opts: ['She has a conflicting workshop.', 'She needs to catch a 5:15 P.M. train.', 'She is feeling unwell.', 'She did not register in time.'],
         ans: 1,
-        exp: 'Cô ấy phải bắt chuyến tàu lúc 5:15 chiều để quay lại văn phòng.'
+        exp: 'She writes that she must catch a 5:15 P.M. train back to the office.'
       },
       {
         q: 'What additional request does Ms. Nguyen make in her email?',
         opts: ['A front-row seat for the keynote.', 'A vegetarian lunch box.', 'A printed copy of the slides.', 'A parking voucher.'],
         ans: 1,
-        exp: 'Cô ấy yêu cầu một suất cơm trưa chay ("request a vegetarian meal").'
+        exp: 'She asks if she can request a vegetarian lunch box.'
       }
     ]
   },
@@ -398,31 +398,31 @@ Minoru Sato`,
         q: 'What is one responsibility of the advertised position?',
         opts: ['Designing retail storefronts.', 'Coordinating with customs brokers.', 'Auditing corporate tax returns.', 'Training software developers.'],
         ans: 1,
-        exp: 'Mô tả công việc: quản lý lịch xuất nhập khẩu và làm việc với đại lý hải quan ("communicate with customs brokers").'
+        exp: 'The job ad states the coordinator will "communicate with customs brokers across Asia."'
       },
       {
         q: 'How does Mr. Sato exceed the minimum experience requirement?',
         opts: ['He has four years of relevant experience instead of three.', 'He has managed ten warehouses.', 'He holds a doctoral degree.', 'He has worked at {company} before.'],
         ans: 0,
-        exp: 'Yêu cầu tối thiểu 3 năm, còn ông Sato đã có 4 năm kinh nghiệm tại Pacific Freight.'
+        exp: 'The posting requires at least 3 years of experience, and Mr. Sato has 4 years.'
       },
       {
         q: 'Which preferred qualification mentioned in the ad does Mr. Sato possess?',
         opts: ['A commercial driver’s license.', 'Knowledge of Japanese.', 'Experience in marketing.', 'Previous work in {city}.'],
         ans: 1,
-        exp: 'Quảng cáo ghi biết tiếng Nhật hoặc tiếng Hàn là điểm cộng lớn; ông Sato nói trôi chảy tiếng Anh và tiếng Nhật.'
+        exp: 'The ad lists Japanese or Korean as a strong plus, and Mr. Sato speaks fluent Japanese.'
       },
       {
         q: 'What did Mr. Sato include in his email that was NOT explicitly required in the job posting?',
         opts: ['A resume.', 'The job code in the subject line.', 'Two supervisor references.', 'His cover letter.'],
         ans: 2,
-        exp: 'Tin tuyển dụng chỉ yêu cầu CV và thư xin việc; ông Sato gửi kèm thêm 2 người tham chiếu ("two supervisor references").'
+        exp: 'The posting only asked for a resume and cover letter, while Mr. Sato also attached two supervisor references.'
       },
       {
         q: 'When will Mr. Sato be available for an in-person interview in {city}?',
         opts: ['Immediately today.', 'Anytime after the 10th of next month.', 'Only on weekends.', 'In three months.'],
         ans: 1,
-        exp: 'Ông sẽ chuyển đến {city} tháng tới và có thể phỏng vấn trực tiếp bất cứ lúc nào sau ngày 10.'
+        exp: 'He writes he will be available for an in-person interview "anytime after the 10th" next month.'
       }
     ]
   }

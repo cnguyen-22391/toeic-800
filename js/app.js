@@ -4,24 +4,24 @@ window.ToeicApp = (function () {
 
   const VIEW_META = {
     dashboard: {
-      title: 'Dashboard Học Tập',
-      subtitle: 'Mục tiêu TOEIC 800 trong 90 ngày — Dữ liệu lưu trực tiếp trên trình duyệt'
+      title: 'Study Dashboard',
+      subtitle: 'Target TOEIC 800 in 90 days — All progress saved locally in your browser'
     },
     vocab: {
-      title: 'Từ Vựng TOEIC 800 (20 từ/ngày)',
-      subtitle: '600 từ vựng trọng tâm chia thành 30 chủ đề hàng ngày kèm Flashcard & Trắc nghiệm'
+      title: 'TOEIC 800 Vocabulary (20 Words/Day)',
+      subtitle: '600 high-frequency TOEIC words across 30 daily topics with Flashcards & Quizzes'
     },
     exams: {
-      title: '30 Bộ Đề Luyện Tập (60 câu/đề)',
-      subtitle: 'Cấu trúc 7 Part chuẩn TOEIC (Listening Part 1–4 & Reading Part 5–7)'
+      title: '30 Practice Tests (60 Questions Each)',
+      subtitle: 'Official 7-Part TOEIC structure (Listening Parts 1–4 & Reading Parts 5–7)'
     },
     roadmap: {
-      title: 'Lộ Trình 3 Tháng Chinh Phục 800+',
-      subtitle: 'Kế hoạch từng giai đoạn & cấu trúc đề thi tham khảo Zenlish TOEIC'
+      title: '3-Month TOEIC 800+ Roadmap',
+      subtitle: 'Structured 90-day study plan & 7-Part TOEIC exam blueprint'
     },
     history: {
-      title: 'Lịch Sử & Phân Tích Điểm Số',
-      subtitle: 'Theo dõi mọi lượt làm bài và điểm quy đổi Listening / Reading'
+      title: 'History & Score Analytics',
+      subtitle: 'Review every completed test and Listening / Reading scaled score breakdown'
     }
   };
 
@@ -38,7 +38,7 @@ window.ToeicApp = (function () {
     const theme = state.settings.theme || 'light';
     document.documentElement.setAttribute('data-theme', theme);
     const btn = document.getElementById('themeToggleBtn');
-    if (btn) btn.textContent = theme === 'dark' ? '☀️ Sáng' : '🌙 Tối';
+    if (btn) btn.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
   }
 
   function refreshBadges() {
@@ -58,7 +58,7 @@ window.ToeicApp = (function () {
     if (vBadge) vBadge.textContent = `${todayVocab}/20`;
     if (eBadge) eBadge.textContent = `${stats.completedTestsCount}/30`;
     if (sStreak) sStreak.textContent = String(streak);
-    if (sDay) sDay.textContent = `Ngày ${dayNum} / ${state.settings.targetDays || 90}`;
+    if (sDay) sDay.textContent = `Day ${dayNum} / ${state.settings.targetDays || 90}`;
     if (topTarget) topTarget.textContent = String(state.settings.targetScore || 800);
     if (topEst) topEst.textContent = stats.estimatedScore !== null ? String(stats.estimatedScore) : '--';
   }
@@ -140,7 +140,7 @@ window.ToeicApp = (function () {
 
     saveBtn.addEventListener('click', () => {
       window.ToeicStorage.updateSettings({
-        userName: document.getElementById('inputUserName').value.trim() || 'Học viên TOEIC 800',
+        userName: document.getElementById('inputUserName').value.trim() || 'TOEIC 800 Learner',
         startDate: document.getElementById('inputStartDate').value || window.ToeicStorage.todayStr(),
         targetScore: Math.max(450, Math.min(990, Number(document.getElementById('inputTargetScore').value) || 800)),
         speechRate: Number(document.getElementById('inputSpeechRate').value) || 0.95
@@ -148,12 +148,12 @@ window.ToeicApp = (function () {
       closeModal();
       refreshBadges();
       navigate(currentView);
-      toast('Đã lưu cài đặt thành công!');
+      toast('Settings saved successfully!');
     });
 
     document.getElementById('exportDataBtn').addEventListener('click', () => {
       window.ToeicStorage.exportJson();
-      toast('Đã tải xuống file sao lưu JSON!');
+      toast('JSON backup downloaded!');
     });
 
     document.getElementById('importDataInput').addEventListener('change', (e) => {
@@ -166,23 +166,23 @@ window.ToeicApp = (function () {
           applyTheme();
           refreshBadges();
           navigate(currentView);
-          toast('Đã khôi phục dữ liệu thành công!');
+          toast('Progress restored successfully!');
         },
         (err) => {
-          toast('Lỗi nhập file: ' + err.message);
+          toast('Import error: ' + err.message);
         }
       );
       e.target.value = '';
     });
 
     document.getElementById('resetDataBtn').addEventListener('click', () => {
-      if (confirm('Bạn có chắc chắn muốn xóa toàn bộ tiến độ học tập trên trình duyệt này không?')) {
+      if (confirm('Are you sure you want to reset all study progress saved in this browser?')) {
         window.ToeicStorage.resetAll();
         closeModal();
         applyTheme();
         refreshBadges();
         navigate('dashboard');
-        toast('Đã đặt lại toàn bộ dữ liệu!');
+        toast('All local progress has been reset.');
       }
     });
   }

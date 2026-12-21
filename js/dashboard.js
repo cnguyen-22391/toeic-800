@@ -1,13 +1,13 @@
 // Dashboard, 3-Month Roadmap, and History & Analytics views
 window.ToeicDashboard = (function () {
   const PART_NAMES = {
-    1: 'Part 1 (Tranh)',
-    2: 'Part 2 (Hỏi-Đáp)',
-    3: 'Part 3 (Hội thoại)',
-    4: 'Part 4 (Bài nói)',
-    5: 'Part 5 (Điền câu)',
-    6: 'Part 6 (Điền đoạn)',
-    7: 'Part 7 (Đọc hiểu)'
+    1: 'Part 1 (Photos)',
+    2: 'Part 2 (Q&A)',
+    3: 'Part 3 (Conv.)',
+    4: 'Part 4 (Talks)',
+    5: 'Part 5 (Sentences)',
+    6: 'Part 6 (Texts)',
+    7: 'Part 7 (Reading)'
   };
 
   function renderDashboard(container) {
@@ -23,7 +23,6 @@ window.ToeicDashboard = (function () {
     const estScore = stats.estimatedScore;
     const scorePct = estScore ? Math.min(100, Math.round((estScore / targetScore) * 100)) : 0;
 
-    // Determine recommended next deck and next test
     const nextDeckDay = Math.min(30, Math.max(1, ((dayNum - 1) % 30) + 1));
     const nextTest = window.TOEIC_TESTS.find((t) => !state.exams.results[t.id]) || window.TOEIC_TESTS[0];
 
@@ -32,12 +31,12 @@ window.ToeicDashboard = (function () {
         <!-- Hero Banner -->
         <section class="hero-banner">
           <div>
-            <h2>Chào ${escapeHtml(state.settings.userName)}! 👋 Ngày ${dayNum} / ${state.settings.targetDays}</h2>
-            <p>Còn <strong>${daysLeft} ngày</strong> để chinh phục mục tiêu <strong>TOEIC ${targetScore}+</strong>. Hãy hoàn thành 20 từ vựng và 1 bộ đề 60 câu hôm nay!</p>
+            <h2>Welcome back, ${escapeHtml(state.settings.userName)}! 👋 Day ${dayNum} / ${state.settings.targetDays}</h2>
+            <p><strong>${daysLeft} days</strong> remaining to reach your <strong>TOEIC ${targetScore}+</strong> goal. Complete 20 new words and 1 60-question practice test today!</p>
           </div>
           <div class="hero-actions">
-            <button class="btn hero-btn-white" id="dashStartVocab">📚 Học 20 từ Ngày ${nextDeckDay}</button>
-            <button class="btn hero-btn-glass" id="dashStartExam">📝 Làm ${nextTest.title}</button>
+            <button class="btn hero-btn-white" id="dashStartVocab">📚 Study Day ${nextDeckDay} Vocab (20)</button>
+            <button class="btn hero-btn-glass" id="dashStartExam">📝 Start ${nextTest.title}</button>
           </div>
         </section>
 
@@ -45,42 +44,42 @@ window.ToeicDashboard = (function () {
         <section class="grid-4">
           <div class="stat-card">
             <div class="stat-top">
-              <span class="stat-label">Điểm TOEIC ước tính</span>
+              <span class="stat-label">Estimated TOEIC Score</span>
               <span class="stat-icon blue">🎯</span>
             </div>
             <div class="stat-value">${estScore !== null ? estScore : '--'} <span style="font-size:14px;font-weight:600;color:var(--text-muted)">/ ${targetScore}</span></div>
             <div class="progress-track"><div class="progress-fill" style="width:${scorePct}%"></div></div>
-            <div class="stat-meta">${estScore !== null ? `Đạt ${scorePct}% mục tiêu (TB 5 đề gần nhất)` : 'Làm đề đầu tiên để ước tính điểm'}</div>
+            <div class="stat-meta">${estScore !== null ? `${scorePct}% of target (avg of last 5 tests)` : 'Complete your first test to estimate score'}</div>
           </div>
 
           <div class="stat-card">
             <div class="stat-top">
-              <span class="stat-label">Từ vựng đã thuộc</span>
+              <span class="stat-label">Vocabulary Mastered</span>
               <span class="stat-icon green">📚</span>
             </div>
             <div class="stat-value">${masteredCount} <span style="font-size:14px;font-weight:600;color:var(--text-muted)">/ ${totalVocab}</span></div>
             <div class="progress-track"><div class="progress-fill green" style="width:${Math.round((masteredCount / totalVocab) * 100)}%"></div></div>
-            <div class="stat-meta">Hôm nay: <strong>${todayVocab} / 20 từ</strong> (${Math.min(100, Math.round((todayVocab / 20) * 100))}%)</div>
+            <div class="stat-meta">Today: <strong>${todayVocab} / 20 words</strong> (${Math.min(100, Math.round((todayVocab / 20) * 100))}%)</div>
           </div>
 
           <div class="stat-card">
             <div class="stat-top">
-              <span class="stat-label">Bộ đề 60 câu đã làm</span>
+              <span class="stat-label">60-Q Practice Tests Done</span>
               <span class="stat-icon violet">📝</span>
             </div>
             <div class="stat-value">${stats.completedTestsCount} <span style="font-size:14px;font-weight:600;color:var(--text-muted)">/ 30</span></div>
             <div class="progress-track"><div class="progress-fill" style="width:${Math.round((stats.completedTestsCount / 30) * 100)}%"></div></div>
-            <div class="stat-meta">Tổng lượt làm bài: <strong>${stats.totalAttempts}</strong></div>
+            <div class="stat-meta">Total attempts: <strong>${stats.totalAttempts}</strong></div>
           </div>
 
           <div class="stat-card">
             <div class="stat-top">
-              <span class="stat-label">Tiến độ lộ trình 90 ngày</span>
+              <span class="stat-label">90-Day Roadmap Progress</span>
               <span class="stat-icon amber">⏳</span>
             </div>
-            <div class="stat-value">Ngày ${dayNum}</div>
+            <div class="stat-value">Day ${dayNum}</div>
             <div class="progress-track"><div class="progress-fill amber" style="width:${Math.round((dayNum / 90) * 100)}%"></div></div>
-            <div class="stat-meta">Chuỗi học liên tiếp: <strong>🔥 ${window.ToeicStorage.getStreak(state)} ngày</strong></div>
+            <div class="stat-meta">Study streak: <strong>🔥 ${window.ToeicStorage.getStreak(state)} days</strong></div>
           </div>
         </section>
 
@@ -88,20 +87,20 @@ window.ToeicDashboard = (function () {
         <section class="grid-2">
           <div class="card">
             <div class="card-header">
-              <h3 class="card-title">✅ Nhiệm vụ hôm nay (${window.ToeicStorage.todayStr()})</h3>
-              <span class="muted-text" style="margin:0">${todayVocab >= 20 && todayExam >= 1 ? 'Hoàn thành xuất sắc!' : 'Đang thực hiện'}</span>
+              <h3 class="card-title">✅ Today's Missions (${window.ToeicStorage.todayStr()})</h3>
+              <span class="muted-text" style="margin:0">${todayVocab >= 20 && todayExam >= 1 ? 'All goals achieved!' : 'In progress'}</span>
             </div>
             <div class="stack-lg" style="gap:12px">
               <div class="task-item ${todayVocab >= 20 ? 'done' : ''}">
                 <div class="task-info">
                   <div class="task-check">${todayVocab >= 20 ? '✓' : '1'}</div>
                   <div>
-                    <strong>Học 20 từ vựng TOEIC mới</strong>
-                    <div class="muted-text" style="margin:0">Tiến độ hôm nay: ${todayVocab} / 20 từ</div>
+                    <strong>Learn 20 New TOEIC Words</strong>
+                    <div class="muted-text" style="margin:0">Today's progress: ${todayVocab} / 20 words</div>
                   </div>
                 </div>
                 <button class="btn btn-sm ${todayVocab >= 20 ? 'btn-secondary' : 'btn-primary'}" id="taskVocabBtn">
-                  ${todayVocab >= 20 ? 'Ôn thêm' : 'Học ngay'}
+                  ${todayVocab >= 20 ? 'Review More' : 'Study Now'}
                 </button>
               </div>
 
@@ -109,28 +108,28 @@ window.ToeicDashboard = (function () {
                 <div class="task-info">
                   <div class="task-check">${todayExam >= 1 ? '✓' : '2'}</div>
                   <div>
-                    <strong>Luyện 1 bộ đề 60 câu (7 Part)</strong>
-                    <div class="muted-text" style="margin:0">Hôm nay đã hoàn thành: ${todayExam} bộ đề</div>
+                    <strong>Complete 1 Practice Test (60 Qs, 7 Parts)</strong>
+                    <div class="muted-text" style="margin:0">Completed today: ${todayExam} test(s)</div>
                   </div>
                 </div>
                 <button class="btn btn-sm ${todayExam >= 1 ? 'btn-secondary' : 'btn-primary'}" id="taskExamBtn">
-                  ${todayExam >= 1 ? 'Làm tiếp' : 'Vào thi'}
+                  ${todayExam >= 1 ? 'Take Another' : 'Start Test'}
                 </button>
               </div>
             </div>
 
             <div class="divider"></div>
             <div class="card-header" style="margin-bottom:10px">
-              <h3 class="card-title">📅 Nhật ký 30 ngày gần nhất</h3>
-              <span class="muted-text" style="margin:0">Mỗi ô = 1 ngày học</span>
+              <h3 class="card-title">📅 Last 30 Days Activity</h3>
+              <span class="muted-text" style="margin:0">1 square = 1 day</span>
             </div>
             ${renderHeatmap(state)}
           </div>
 
           <div class="card">
             <div class="card-header">
-              <h3 class="card-title">📊 Độ chính xác theo từng Part (1 → 7)</h3>
-              <span class="muted-text" style="margin:0">Chuẩn cấu trúc TOEIC</span>
+              <h3 class="card-title">📊 Accuracy by Part (1 → 7)</h3>
+              <span class="muted-text" style="margin:0">Official TOEIC Breakdown</span>
             </div>
             <div>
               ${[1, 2, 3, 4, 5, 6, 7]
@@ -152,7 +151,7 @@ window.ToeicDashboard = (function () {
             </div>
             <div class="divider"></div>
             <div class="muted-text" style="margin:0">
-              💡 <strong>Mẹo đạt 800+:</strong> Duy trì tỷ lệ đúng ≥ 80% ở Part 1, 2, 5 và ≥ 75% ở Part 3, 4, 6, 7.
+              💡 <strong>800+ Tip:</strong> Aim for ≥ 80% accuracy in Parts 1, 2, and 5, and ≥ 75% in Parts 3, 4, 6, and 7.
             </div>
           </div>
         </section>
@@ -160,8 +159,8 @@ window.ToeicDashboard = (function () {
         <!-- Score Progression Chart -->
         <section class="card">
           <div class="card-header">
-            <h3 class="card-title">📈 Biểu đồ tiến bộ điểm TOEIC</h3>
-            <span class="muted-text" style="margin:0">Mục tiêu: ${targetScore} điểm</span>
+            <h3 class="card-title">📈 TOEIC Score Progression</h3>
+            <span class="muted-text" style="margin:0">Target: ${targetScore} pts</span>
           </div>
           ${renderScoreChart(stats.allAttempts, targetScore)}
         </section>
@@ -194,7 +193,7 @@ window.ToeicDashboard = (function () {
       else if (act.examCount >= 1 || act.vocabCount >= 15) lvl = 'lvl-3';
       else if (act.vocabCount >= 5) lvl = 'lvl-2';
       else if (act.vocabCount > 0) lvl = 'lvl-1';
-      cells.push(`<div class="heat-cell ${lvl}" title="${key}: ${act.vocabCount} từ, ${act.examCount} đề"></div>`);
+      cells.push(`<div class="heat-cell ${lvl}" title="${key}: ${act.vocabCount} words, ${act.examCount} test(s)"></div>`);
       d.setDate(d.getDate() + 1);
     }
     return `<div class="heatmap-grid">${cells.join('')}</div>`;
@@ -202,7 +201,7 @@ window.ToeicDashboard = (function () {
 
   function renderScoreChart(attempts, targetScore) {
     if (!attempts.length) {
-      return `<div class="muted-text" style="text-align:center;padding:28px 0">Chưa có dữ liệu điểm thi. Hãy hoàn thành Bộ đề #01 để xem biểu đồ tiến bộ của bạn!</div>`;
+      return `<div class="muted-text" style="text-align:center;padding:28px 0">No test history yet. Complete Practice Test #01 to start tracking your score curve!</div>`;
     }
     const recent = attempts.slice(-12);
     const w = 760;
@@ -231,14 +230,14 @@ window.ToeicDashboard = (function () {
           )
           .join('')}
         <line x1="${padL}" y1="${targetY}" x2="${w - padR}" y2="${targetY}" stroke="#10b981" stroke-width="2" stroke-dasharray="6,4" />
-        <text x="${w - padR - 4}" y="${Number(targetY) - 6}" text-anchor="end" fill="#10b981" font-size="11" font-weight="700">Mục tiêu ${targetScore}</text>
+        <text x="${w - padR - 4}" y="${Number(targetY) - 6}" text-anchor="end" fill="#10b981" font-size="11" font-weight="700">Target ${targetScore}</text>
         <polyline points="${points}" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
         ${recent
           .map(
             (a, i) => `
           <circle cx="${xFor(i)}" cy="${yFor(a.totalScore)}" r="5" fill="var(--primary)" stroke="var(--surface)" stroke-width="2" />
           <text x="${xFor(i)}" y="${yFor(a.totalScore) - 10}" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">${a.totalScore}</text>
-          <text x="${xFor(i)}" y="${h - 10}" text-anchor="middle" fill="var(--text-muted)" font-size="10">Đề #${a.testId}</text>
+          <text x="${xFor(i)}" y="${h - 10}" text-anchor="middle" fill="var(--text-muted)" font-size="10">Test #${a.testId}</text>
         `
           )
           .join('')}
@@ -254,24 +253,24 @@ window.ToeicDashboard = (function () {
       {
         num: 1,
         cls: '',
-        title: 'Tháng 1 (Ngày 1 – 30): Xây nền tảng 550 – 650',
-        desc: 'Nắm vững 200 từ vựng cốt lõi (Ngày 1–10) + ngữ pháp trọng tâm Part 5–6 và phản xạ nghe Part 1–2 qua Bộ đề 01–10.',
+        title: 'Month 1 (Days 1–30): Foundation 550 – 650',
+        desc: 'Master 200 core workplace words (Days 1–10), key Part 5–6 grammar patterns, and Part 1–2 listening reflexes across Practice Tests #01–#10.',
         vocabDays: [1, 10],
         testIds: [1, 10]
       },
       {
         num: 2,
         cls: 'p2',
-        title: 'Tháng 2 (Ngày 31 – 60): Tăng tốc 650 – 750',
-        desc: 'Mở rộng 200 từ vựng thương mại & nhân sự (Ngày 11–20), luyện tốc độ nghe Part 3–4 và đọc hiểu đoạn đơn Part 7 qua Bộ đề 11–20.',
+        title: 'Month 2 (Days 31–60): Acceleration 650 – 750',
+        desc: 'Expand with 200 commerce & HR words (Days 11–20), sharpen Part 3–4 listening comprehension, and build Part 7 single-passage speed across Tests #11–#20.',
         vocabDays: [11, 20],
         testIds: [11, 20]
       },
       {
         num: 3,
         cls: 'p3',
-        title: 'Tháng 3 (Ngày 61 – 90): Về đích TOEIC 800+',
-        desc: 'Chinh phục 200 từ vựng nâng cao Tài chính/Quản trị (Ngày 21–30), bẫy câu gián tiếp và đoạn đôi Part 7 qua Bộ đề 21–30.',
+        title: 'Month 3 (Days 61–90): Mastery TOEIC 800+',
+        desc: 'Conquer 200 advanced finance & management words (Days 21–30), indirect-answer traps, and Part 7 double-passage cross-referencing across Tests #21–#30.',
         vocabDays: [21, 30],
         testIds: [21, 30]
       }
@@ -280,8 +279,8 @@ window.ToeicDashboard = (function () {
     container.innerHTML = `
       <div class="stack-lg">
         <div class="card">
-          <h2 class="card-title" style="margin-bottom:6px">🗺️ Lộ trình 90 ngày chinh phục TOEIC 800+</h2>
-          <p class="muted-text" style="margin:0">Kỷ luật mỗi ngày: <strong>20 từ vựng mới</strong> (15–20 phút) + <strong>1 bộ đề 60 câu chuẩn 7 Part</strong> (36 phút làm bài + 20 phút chữa lỗi chi tiết).</p>
+          <h2 class="card-title" style="margin-bottom:6px">🗺️ 90-Day Roadmap to TOEIC 800+</h2>
+          <p class="muted-text" style="margin:0">Daily routine: <strong>20 new vocabulary words</strong> (15–20 mins) + <strong>1 60-question 7-Part practice test</strong> (36 mins timed + 20 mins detailed error review).</p>
         </div>
 
         <div class="grid-3">
@@ -298,19 +297,19 @@ window.ToeicDashboard = (function () {
               }
               return `
                 <div class="card phase-card ${p.cls}">
-                  <span class="level-pill m${p.num}">Giai đoạn ${p.num}</span>
+                  <span class="level-pill m${p.num}">Phase ${p.num}</span>
                   <h3 style="margin:10px 0 8px;font-size:16px">${p.title}</h3>
                   <p class="muted-text">${p.desc}</p>
                   <div style="margin-top:14px">
                     <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:4px">
-                      <span>Từ vựng (Ngày ${p.vocabDays[0]}–${p.vocabDays[1]})</span>
+                      <span>Vocabulary (Days ${p.vocabDays[0]}–${p.vocabDays[1]})</span>
                       <span>${vDone} / 200</span>
                     </div>
                     <div class="progress-track"><div class="progress-fill green" style="width:${Math.round((vDone / 200) * 100)}%"></div></div>
                   </div>
                   <div style="margin-top:12px">
                     <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:4px">
-                      <span>Bộ đề (#${p.testIds[0]}–#${p.testIds[1]})</span>
+                      <span>Practice Tests (#${p.testIds[0]}–#${p.testIds[1]})</span>
                       <span>${tDone} / 10</span>
                     </div>
                     <div class="progress-track"><div class="progress-fill" style="width:${Math.round((tDone / 10) * 100)}%"></div></div>
@@ -322,26 +321,26 @@ window.ToeicDashboard = (function () {
         </div>
 
         <div class="card">
-          <h3 class="card-title" style="margin-bottom:12px">📋 Cấu trúc bộ đề luyện tập 60 câu (tỷ lệ chuẩn TOEIC 7 Part — tham khảo Zenlish TOEIC)</h3>
+          <h3 class="card-title" style="margin-bottom:12px">📋 60-Question Daily Practice Test Blueprint (Proportional 7-Part TOEIC Format)</h3>
           <div style="overflow-x:auto">
             <table class="vocab-table">
               <thead>
                 <tr>
-                  <th>Phần thi</th>
+                  <th>Section</th>
                   <th>Part</th>
-                  <th>Dạng bài</th>
-                  <th>Đề chuẩn 200 câu</th>
-                  <th>Đề luyện ngày 60 câu</th>
+                  <th>Task Type</th>
+                  <th>Full TOEIC (200 Qs)</th>
+                  <th>Daily Test (60 Qs)</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td>Listening</td><td><strong>Part 1</strong></td><td>Photographs (Mô tả tranh)</td><td>6 câu</td><td><strong>2 câu</strong> (Câu 1–2)</td></tr>
-                <tr><td>Listening</td><td><strong>Part 2</strong></td><td>Question – Response (Hỏi – Đáp)</td><td>25 câu</td><td><strong>7 câu</strong> (Câu 3–9)</td></tr>
-                <tr><td>Listening</td><td><strong>Part 3</strong></td><td>Short Conversations (Hội thoại ngắn)</td><td>39 câu</td><td><strong>12 câu</strong> (4 đoạn × 3 câu, Câu 10–21)</td></tr>
-                <tr><td>Listening</td><td><strong>Part 4</strong></td><td>Short Talks (Bài nói ngắn)</td><td>30 câu</td><td><strong>9 câu</strong> (3 đoạn × 3 câu, Câu 22–30)</td></tr>
-                <tr><td>Reading</td><td><strong>Part 5</strong></td><td>Incomplete Sentences (Hoàn thành câu)</td><td>30 câu</td><td><strong>10 câu</strong> (Câu 31–40)</td></tr>
-                <tr><td>Reading</td><td><strong>Part 6</strong></td><td>Text Completion (Hoàn thành đoạn văn)</td><td>16 câu</td><td><strong>8 câu</strong> (2 đoạn × 4 câu, Câu 41–48)</td></tr>
-                <tr><td>Reading</td><td><strong>Part 7</strong></td><td>Reading Comprehension (Đọc hiểu đơn & đôi)</td><td>54 câu</td><td><strong>12 câu</strong> (3+4+5 câu, Câu 49–60)</td></tr>
+                <tr><td>Listening</td><td><strong>Part 1</strong></td><td>Photographs</td><td>6 questions</td><td><strong>2 questions</strong> (Q1–Q2)</td></tr>
+                <tr><td>Listening</td><td><strong>Part 2</strong></td><td>Question–Response</td><td>25 questions</td><td><strong>7 questions</strong> (Q3–Q9)</td></tr>
+                <tr><td>Listening</td><td><strong>Part 3</strong></td><td>Short Conversations</td><td>39 questions</td><td><strong>12 questions</strong> (4 sets × 3 Qs, Q10–Q21)</td></tr>
+                <tr><td>Listening</td><td><strong>Part 4</strong></td><td>Short Talks</td><td>30 questions</td><td><strong>9 questions</strong> (3 sets × 3 Qs, Q22–Q30)</td></tr>
+                <tr><td>Reading</td><td><strong>Part 5</strong></td><td>Incomplete Sentences</td><td>30 questions</td><td><strong>10 questions</strong> (Q31–Q40)</td></tr>
+                <tr><td>Reading</td><td><strong>Part 6</strong></td><td>Text Completion</td><td>16 questions</td><td><strong>8 questions</strong> (2 passages × 4 Qs, Q41–Q48)</td></tr>
+                <tr><td>Reading</td><td><strong>Part 7</strong></td><td>Reading Comprehension (Single & Double)</td><td>54 questions</td><td><strong>12 questions</strong> (3+4+5 Qs, Q49–Q60)</td></tr>
               </tbody>
             </table>
           </div>
@@ -359,42 +358,42 @@ window.ToeicDashboard = (function () {
       <div class="stack-lg">
         <div class="card">
           <div class="card-header">
-            <h2 class="card-title">📈 Lịch sử làm bài (${rows.length} lượt thi)</h2>
-            <button class="btn btn-sm btn-primary" id="histGoExams">+ Làm bộ đề mới</button>
+            <h2 class="card-title">📈 Test History (${rows.length} attempts)</h2>
+            <button class="btn btn-sm btn-primary" id="histGoExams">+ Take New Test</button>
           </div>
           ${
             rows.length === 0
-              ? '<p class="muted-text">Bạn chưa hoàn thành bộ đề nào. Hãy bắt đầu với Bộ đề #01!</p>'
+              ? '<p class="muted-text">You have not completed any practice tests yet. Start with Practice Test #01!</p>'
               : `
                 <div style="overflow-x:auto">
                   <table class="vocab-table">
                     <thead>
                       <tr>
-                        <th>Bộ đề</th>
-                        <th>Ngày làm</th>
-                        <th>Số câu đúng</th>
+                        <th>Test</th>
+                        <th>Date</th>
+                        <th>Correct</th>
                         <th>Listening</th>
                         <th>Reading</th>
-                        <th>Điểm quy đổi</th>
-                        <th>Thời gian</th>
+                        <th>Scaled Score</th>
+                        <th>Duration</th>
                       </tr>
                     </thead>
                     <tbody>
                       ${rows
                         .map((a) => {
                           const d = new Date(a.date);
-                          const dateFmt = `${d.toLocaleDateString('vi-VN')} ${d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}`;
+                          const dateFmt = `${d.toLocaleDateString('en-US')} ${d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}`;
                           const mins = Math.floor((a.durationSec || 0) / 60);
                           const secs = (a.durationSec || 0) % 60;
                           return `
                             <tr>
-                              <td><strong>Bộ đề #${String(a.testId).padStart(2, '0')}</strong></td>
+                              <td><strong>Practice Test #${String(a.testId).padStart(2, '0')}</strong></td>
                               <td>${dateFmt}</td>
                               <td>${a.correct} / ${a.total} (${Math.round((a.correct / a.total) * 100)}%)</td>
                               <td>${a.listeningScore}</td>
                               <td>${a.readingScore}</td>
                               <td><strong style="color:var(--primary)">${a.totalScore}</strong></td>
-                              <td>${mins}p ${secs}s</td>
+                              <td>${mins}m ${secs}s</td>
                             </tr>
                           `;
                         })

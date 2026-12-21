@@ -13,19 +13,19 @@ window.TOEIC_PART3_TEMPLATES = [
         q: 'Why is the presentation being rescheduled?',
         opts: ['A client’s flight was delayed.', 'The projector is out of order.', 'The pricing slides were lost.', 'The hotel canceled the booking.'],
         ans: 0,
-        exp: 'Người đàn ông nói chuyến bay của Phó Chủ tịch Marketing phía khách hàng bị trễ ("Her flight ... was delayed").'
+        exp: 'The man explains that the client’s VP of Marketing had a flight delay ("Her flight ... was delayed").'
       },
       {
         q: 'What benefit does the woman mention about the delay?',
         opts: ['Lower travel expenses.', 'More time to improve the slides.', 'A larger conference room.', 'Extra catering options.'],
         ans: 1,
-        exp: 'Người phụ nữ nói điều này cho nhóm thiết kế thêm thời gian trau chuốt các slide báo giá.'
+        exp: 'The woman says the extra time lets the design team polish the pricing slides.'
       },
       {
         q: 'What will the woman probably do next?',
         opts: ['Call the airline.', 'Cancel the catering order.', 'Reserve a meeting room and update the invite.', 'Fly to {city} tonight.'],
         ans: 2,
-        exp: 'Người đàn ông nhờ cô ấy đặt phòng và gửi lời mời lịch cập nhật cho đội kinh doanh.'
+        exp: 'The man asks her to reserve the room and email the updated calendar invite to the sales team.'
       }
     ]
   },
@@ -42,19 +42,19 @@ window.TOEIC_PART3_TEMPLATES = [
         q: 'What caused the shipping delay?',
         opts: ['A truck broke down on the highway.', 'A barcode scanner stopped working.', 'The wrong items were ordered.', 'Heavy rain flooded the dock.'],
         ans: 1,
-        exp: 'Người phụ nữ giải thích máy quét mã vạch bị hỏng ("barcode scanner went down") nên phải kiểm tra thủ công.'
+        exp: 'The woman says the barcode scanner went down during loading, forcing manual checks.'
       },
       {
         q: 'How many crates had to be checked manually?',
         opts: ['Fourteen', 'Twenty', 'Forty', 'Sixty'],
         ans: 2,
-        exp: 'Cô ấy nói rõ: "We had to verify forty crates manually" (40 thùng hàng).'
+        exp: 'She states clearly: "We had to verify forty crates manually."'
       },
       {
         q: 'What will the woman do in ten minutes?',
         opts: ['Repair the scanner.', 'Phone the client’s receiving manager.', 'Order replacement {item}.', 'Drive the delivery truck.'],
         ans: 1,
-        exp: 'Cô ấy sẽ gọi cho quản lý nhận hàng của khách ngay khi xe tải rời bến sau 10 phút.'
+        exp: 'She says she will call the client’s receiving manager once the truck pulls out in ten minutes.'
       }
     ]
   },
@@ -71,19 +71,19 @@ window.TOEIC_PART3_TEMPLATES = [
         q: 'What is the woman concerned about?',
         opts: ['Slow desktop computers.', 'Interruptions to client video calls.', 'The cost of new routers.', 'Lost employee passwords.'],
         ans: 1,
-        exp: 'Cô ấy hỏi liệu việc nâng cấp Wi-Fi có làm gián đoạn các cuộc gọi video với khách hàng không.'
+        exp: 'She asks whether the Wi-Fi router upgrade will interrupt client video calls.'
       },
       {
         q: 'When will the IT team install the new routers?',
         opts: ['During lunch break.', 'After most employees leave for the day.', 'Early Monday morning.', 'Over the holiday weekend.'],
         ans: 1,
-        exp: 'Người đàn ông nói việc lắp đặt được xếp sau giờ hầu hết nhân viên đã về nhà.'
+        exp: 'The man says the installation is scheduled after most staff have gone home.'
       },
       {
         q: 'What does the man offer to do?',
         opts: ['Coordinate with Accounting about backups.', 'Cancel the router upgrade.', 'Install software on the woman’s laptop.', 'Move the video calls to {room}.'],
         ans: 0,
-        exp: 'Anh ấy nói sẽ phối hợp với phòng Kế toán để tạm dừng sao lưu cho đến khi kiểm tra xong bộ định tuyến.'
+        exp: 'He offers to coordinate with Accounting to pause automated backups until testing is done.'
       }
     ]
   },
@@ -100,19 +100,19 @@ window.TOEIC_PART3_TEMPLATES = [
         q: 'Why is the woman calling?',
         opts: ['To cancel a hotel room.', 'To inquire about a workshop venue.', 'To complain about catering.', 'To apply for an event coordinator job.'],
         ans: 1,
-        exp: 'Cô ấy gọi để hỏi đặt phòng tổ chức hội thảo khu vực cho khoảng 80 người.'
+        exp: 'She is calling to ask about booking a ballroom for a regional workshop of 80 attendees.'
       },
       {
         q: 'What is included free of charge with the ballroom?',
         opts: ['Airport shuttle service.', 'Overnight guest rooms.', 'Audio-visual equipment.', 'Printed name badges.'],
         ans: 2,
-        exp: 'Máy chiếu và micro không dây (thiết bị nghe nhìn) được bao gồm miễn phí ("at no extra charge").'
+        exp: 'Projectors and wireless microphones (audio-visual equipment) are included at no extra charge.'
       },
       {
         q: 'What does the woman ask the man to send?',
         opts: ['A seating chart.', 'A catering menu and price quote.', 'Directions from the airport.', 'A list of keynote speakers.'],
         ans: 1,
-        exp: 'Cô ấy yêu cầu gửi email thực đơn tiệc và bảng báo giá chính thức.'
+        exp: 'She asks him to email the catering menu and a formal quote.'
       }
     ]
   },
@@ -129,19 +129,19 @@ window.TOEIC_PART3_TEMPLATES = [
         q: 'What position are the speakers discussing?',
         opts: ['Regional director', 'Marketing analyst', 'Sales representative', 'Software engineer'],
         ans: 1,
-        exp: 'Họ đang thảo luận về vị trí đang tuyển là chuyên viên phân tích tiếp thị (marketing analyst).'
+        exp: 'They are reviewing candidates for the marketing analyst opening.'
       },
       {
         q: 'What impressed the man about the candidate from {city}?',
         opts: ['Her degree in accounting.', 'Her analytics experience and language skills.', 'Her willingness to work weekends.', 'Her graphic design portfolio.'],
         ans: 1,
-        exp: 'Anh ấy ấn tượng bởi 5 năm kinh nghiệm phân tích chiến dịch và khả năng nói tiếng Nhật thành thạo.'
+        exp: 'He highlights her five years of campaign analytics experience and fluent Japanese.'
       },
       {
         q: 'Who else will the speakers invite to the final interview?',
         opts: ['An external recruiter.', 'The regional director.', 'The IT manager.', 'A client from {company}.'],
         ans: 1,
-        exp: 'Người đàn ông đề nghị mời thêm giám đốc khu vực cùng tham dự buổi phỏng vấn cuối.'
+        exp: 'He suggests asking the regional director to join the final interview.'
       }
     ]
   },
@@ -158,19 +158,19 @@ window.TOEIC_PART3_TEMPLATES = [
         q: 'What work is being done on the third floor?',
         opts: ['Installing new elevators.', 'Repainting and replacing carpet.', 'Expanding the cafeteria.', 'Upgrading the security badges.'],
         ans: 1,
-        exp: 'Bộ phận cơ sở vật chất đang sơn lại phòng sinh hoạt chung và thay thảm tầng 3.'
+        exp: 'Facilities is repainting the third-floor lounge and replacing the carpet.'
       },
       {
         q: 'What feature does {room} have?',
         opts: ['A coffee bar.', 'A balcony view.', 'A new smart whiteboard.', 'Soundproof phone booths.'],
         ans: 2,
-        exp: 'Người đàn ông nói phòng đó có bảng trắng thông minh hoàn toàn mới ("brand-new smart whiteboard").'
+        exp: 'The man notes that {room} has a brand-new smart whiteboard.'
       },
       {
         q: 'What will the woman do next?',
         opts: ['Notify her colleagues in the team chat.', 'Help move office furniture.', 'Cancel the brainstorming session.', 'Call the painting contractor.'],
         ans: 0,
-        exp: 'Cô ấy sẽ nhắn nhắc nhở trong nhóm chat để mọi người không đi nhầm lên tầng 3.'
+        exp: 'She says she will post a quick reminder in their team chat.'
       }
     ]
   },
@@ -187,19 +187,19 @@ window.TOEIC_PART3_TEMPLATES = [
         q: 'What problem did the woman discover?',
         opts: ['A missing shipment of {item}.', 'An overcharge on a supplier invoice.', 'A damaged warehouse pallet.', 'An expired company credit card.'],
         ans: 1,
-        exp: 'Cô ấy phát hiện hóa đơn từ nhà cung cấp bị tính thừa 450 đô la ("$450 overcharge").'
+        exp: 'She discovered a $450 overcharge while reconciling last month’s supplier invoices.'
       },
       {
         q: 'Why did the error probably happen?',
         opts: ['The tax rate increased.', 'A bulk discount was not applied.', 'Express shipping was selected.', 'The quantity was doubled.'],
         ans: 1,
-        exp: 'Hệ thống tính tiền quên áp dụng mã chiết khấu 10% cho đơn số lượng lớn.'
+        exp: 'Their billing system appears to have omitted the 10% bulk discount code.'
       },
       {
         q: 'What does the man advise the woman to do?',
         opts: ['Pay the full amount immediately.', 'Switch to a different vendor today.', 'Wait for a corrected invoice before paying.', 'Order fifty additional units.'],
         ans: 2,
-        exp: 'Anh ấy khuyên giữ lại thanh toán cho đến khi họ xuất hóa đơn đã chỉnh sửa.'
+        exp: 'He advises holding payment until the supplier issues a corrected invoice.'
       }
     ]
   },
@@ -216,19 +216,19 @@ window.TOEIC_PART3_TEMPLATES = [
         q: 'Why was the man’s original flight canceled?',
         opts: ['Mechanical maintenance.', 'Bad weather.', 'Crew shortage.', 'Airport security closure.'],
         ans: 1,
-        exp: 'Chuyến bay bị hủy do thời tiết ("canceled due to weather").'
+        exp: 'The man states his nonstop flight was canceled due to weather.'
       },
       {
         q: 'Why is the man traveling to {city}?',
         opts: ['To attend a family wedding.', 'To deliver a keynote speech.', 'To inspect a factory.', 'To open a retail store.'],
         ans: 1,
-        exp: 'Anh ấy cần đến kịp bài phát biểu chính ("keynote") sáng hôm sau.'
+        exp: 'He needs to arrive in time for his morning keynote speech at {company}.'
       },
       {
         q: 'What does the airline agent offer the man?',
         opts: ['A free hotel stay.', 'A cash refund.', 'A complimentary lounge pass.', 'A rental car upgrade.'],
         ans: 2,
-        exp: 'Nhân viên hàng không tặng anh ấy vé vào phòng chờ miễn phí trong lúc đợi.'
+        exp: 'The agent offers him a complimentary lounge pass while he waits.'
       }
     ]
   },
@@ -245,19 +245,19 @@ window.TOEIC_PART3_TEMPLATES = [
         q: 'What are the speakers pleased about?',
         opts: ['A successful weekend clearance sale.', 'A newly hired store manager.', 'Lower store rent.', 'A redesigned company website.'],
         ans: 0,
-        exp: 'Đợt giảm giá cuối tuần đã thu hút lượng khách gấp đôi tháng trước.'
+        exp: 'The weekend clearance sale drew twice as many shoppers as last month.'
       },
       {
         q: 'What problem does the woman mention?',
         opts: ['The checkout registers are slow.', 'Certain sizes are nearly sold out.', 'The window display is broken.', 'Two cashiers called in sick.'],
         ans: 1,
-        exp: 'Cỡ trung bình và cỡ lớn gần như đã bán hết ("almost sold out of the medium and large sizes").'
+        exp: 'The store is nearly sold out of the medium and large sizes.'
       },
       {
         q: 'What will the man do tomorrow morning?',
         opts: ['Print more discount coupons.', 'Send a delivery van with extra stock.', 'Extend store hours.', 'Interview part-time clerks.'],
         ans: 1,
-        exp: 'Anh ấy sẽ điều xe tải chở thêm hàng đến ngay sáng mai.'
+        exp: 'He will dispatch a delivery van first thing tomorrow morning to restock the shelves.'
       }
     ]
   },
@@ -274,19 +274,19 @@ window.TOEIC_PART3_TEMPLATES = [
         q: 'What issue arose with the leadership seminar?',
         opts: ['The guest speaker canceled.', 'Too many managers registered for one room.', 'The training manuals were misprinted.', 'The budget was cut in half.'],
         ans: 1,
-        exp: 'Hơn 60 quản lý đăng ký, vượt quá sức chứa của phòng dự kiến.'
+        exp: 'Over sixty managers signed up, exceeding the safe capacity of {room}.'
       },
       {
         q: 'What solution does the man suggest?',
         opts: ['Moving the seminar online.', 'Dividing participants into two sessions.', 'Canceling the hands-on workshops.', 'Limiting attendance to directors only.'],
         ans: 1,
-        exp: 'Anh ấy đề xuất chia nhóm thành hai buổi vào hai ngày khác nhau.'
+        exp: 'He suggests splitting participants into two separate sessions.'
       },
       {
         q: 'What will the woman do next?',
         opts: ['Rent an auditorium downtown.', 'Ask attendees to pick a session date.', 'Order additional laptops.', 'Shorten the seminar to one hour.'],
         ans: 1,
-        exp: 'Cô ấy sẽ gửi email để người tham dự chọn ngày phù hợp.'
+        exp: 'She plans to email participants so they can select their preferred date.'
       }
     ]
   },
@@ -303,19 +303,19 @@ window.TOEIC_PART3_TEMPLATES = [
         q: 'What is one advantage of the new packaging?',
         opts: ['It is fifteen percent lighter to ship.', 'It doubles the shelf life.', 'It comes in five bright colors.', 'It requires no printing.'],
         ans: 0,
-        exp: 'Bao bì bìa tái chế giúp giảm 15% trọng lượng vận chuyển ("cuts shipping weight by fifteen percent").'
+        exp: 'The recycled cardboard packaging reduces shipping weight by fifteen percent.'
       },
       {
         q: 'What was the man worried about?',
         opts: ['Production speed.', 'Moisture resistance of the ink.', 'Warehouse shelf space.', 'Supplier reliability.'],
         ans: 1,
-        exp: 'Anh ấy lo liệu mực in có chống ẩm được không.'
+        exp: 'He wondered whether the ink would resist moisture.'
       },
       {
         q: 'What will happen on {day1}?',
         opts: ['The lab will run another test.', 'The samples will be shown to the board.', 'The old packaging will be recycled.', 'The product will launch in {city}.'],
         ans: 1,
-        exp: 'Họ sẽ trình các mẫu thử lên ban điều hành để ký duyệt cuối cùng.'
+        exp: 'They will present the packaging samples to the executive board on {day1}.'
       }
     ]
   },
@@ -332,19 +332,19 @@ window.TOEIC_PART3_TEMPLATES = [
         q: 'Why is the woman updating the catering order?',
         opts: ['The banquet date moved.', 'Ten additional guests are attending.', 'The venue changed to a hotel.', 'She wants to remove dessert.'],
         ans: 1,
-        exp: 'Có thêm 10 khách mới xác nhận tham dự, nâng tổng số lên 130 người.'
+        exp: 'Ten more guests RSVP’d this morning, raising the total headcount to 130.'
       },
       {
         q: 'What special dietary option is needed for four guests?',
         opts: ['Nut-free snacks', 'Vegan appetizers', 'Gluten-free entrees', 'Low-sodium soup'],
         ans: 2,
-        exp: 'Bốn vị khách mới yêu cầu món chính không chứa gluten ("gluten-free entrees").'
+        exp: 'Four of the new guests requested gluten-free entrees.'
       },
       {
         q: 'What will the woman send by {time}?',
         opts: ['A deposit check.', 'The updated guest list.', 'A floor plan of the hall.', 'Parking permits for the staff.'],
         ans: 1,
-        exp: 'Cô ấy sẽ gửi danh sách khách mời cập nhật.'
+        exp: 'She will send over the updated guest list by {time}.'
       }
     ]
   }
