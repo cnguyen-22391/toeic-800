@@ -41,7 +41,12 @@ window.ToeicVocab = (function () {
         const q = searchQuery.toLowerCase();
         return (
           d.topic.toLowerCase().includes(q) ||
-          d.words.some((w) => w.word.toLowerCase().includes(q) || w.meaning.toLowerCase().includes(q))
+          d.words.some(
+            (w) =>
+              w.word.toLowerCase().includes(q) ||
+              w.meaning.toLowerCase().includes(q) ||
+              (w.meaningVi && w.meaningVi.toLowerCase().includes(q))
+          )
         );
       }
       return true;
@@ -200,6 +205,7 @@ window.ToeicVocab = (function () {
           </div>
           <div class="flashcard-face flashcard-back">
             <div class="fc-meaning">${word.meaning}</div>
+            ${word.meaningVi ? `<div style="font-size:17px;font-weight:700;color:var(--emerald);margin:-6px 0 14px">🇻🇳 ${word.meaningVi}</div>` : ''}
             <div class="fc-example">"${word.example}"</div>
             ${word.note ? `<div class="fc-example-vi">${word.note}</div>` : ''}
             <button class="btn btn-sm btn-secondary" id="speakExampleBtn" style="margin-top:16px">🔊 Listen to Example</button>
@@ -369,7 +375,8 @@ window.ToeicVocab = (function () {
         });
         document.getElementById('quizFeedback').innerHTML = `
           <div class="explanation-box" style="${isRight ? '' : 'background:var(--rose-soft);border-color:rgba(239,68,68,0.3)'}">
-            <strong>${isRight ? '✅ Correct!' : '❌ Incorrect.'}</strong><br/>
+            <strong>${isRight ? '✅ Correct!' : '❌ Incorrect.'}</strong>
+            ${q.word.meaningVi ? ` — <strong style="color:var(--emerald)">🇻🇳 ${q.word.meaningVi}</strong>` : ''}<br/>
             <em>"${q.word.example}"</em>
           </div>
           <div style="margin-top:14px;text-align:right">
@@ -409,7 +416,10 @@ window.ToeicVocab = (function () {
                     <td>
                       <button class="btn btn-sm btn-ghost speak-row-btn" data-word="${w.word}">🔊 ${w.ipa}</button>
                     </td>
-                    <td><strong>${w.meaning}</strong></td>
+                    <td>
+                      <div><strong>${w.meaning}</strong></div>
+                      ${w.meaningVi ? `<div style="color:var(--emerald);font-weight:600;font-size:13px;margin-top:2px">🇻🇳 ${w.meaningVi}</div>` : ''}
+                    </td>
                     <td>
                       <div>${w.example}</div>
                       ${w.note ? `<div class="muted-text" style="margin:0">${w.note}</div>` : ''}
