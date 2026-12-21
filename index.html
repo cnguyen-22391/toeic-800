@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOEIC 800 Master — Lộ Trình 90 Ngày Chinh Phục 800+ TOEIC</title>
+  <meta name="description" content="Ứng dụng luyện thi TOEIC 800 trong 3 tháng với Dashboard theo dõi tiến độ, 20 từ vựng mỗi ngày và 30 bộ đề 60 câu chuẩn cấu trúc 7 Part." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-logo">T8</div>
+          <div class="brand-text">
+            <span class="brand-title">TOEIC 800</span>
+            <span class="brand-sub">90-Day Mastery</span>
+          </div>
+        </div>
+        <button class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Đóng menu">✕</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="vocab">
+          <span class="nav-icon">📚</span>
+          <span class="nav-label">Từ vựng (20 từ/ngày)</span>
+          <span class="nav-badge" id="navVocabBadge">0/20</span>
+        </button>
+        <button class="nav-item" data-view="exams">
+          <span class="nav-icon">📝</span>
+          <span class="nav-label">30 Bộ đề (60 câu)</span>
+          <span class="nav-badge" id="navExamBadge">0/30</span>
+        </button>
+        <button class="nav-item" data-view="roadmap">
+          <span class="nav-icon">🗺️</span>
+          <span class="nav-label">Lộ trình 3 tháng</span>
+        </button>
+        <button class="nav-item" data-view="history">
+          <span class="nav-icon">📈</span>
+          <span class="nav-label">Lịch sử & Phân tích</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="streak-card">
+          <div class="streak-flame">🔥</div>
+          <div>
+            <div class="streak-count"><span id="sidebarStreak">0</span> ngày liên tiếp</div>
+            <div class="streak-sub" id="sidebarDayProgress">Ngày 1 / 90</div>
+          </div>
+        </div>
+        <div class="sidebar-actions">
+          <button class="btn-ghost btn-sm" id="themeToggleBtn" title="Đổi giao diện Sáng/Tối">🌙 Tối</button>
+          <button class="btn-ghost btn-sm" id="openSettingsBtn" title="Cài đặt & Sao lưu">⚙️ Dữ liệu</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="openSidebarBtn" aria-label="Mở menu">☰</button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Dashboard Học Tập</h1>
+            <p class="page-subtitle" id="pageSubtitle">Mục tiêu TOEIC 800 trong 90 ngày — Dữ liệu lưu trực tiếp trên trình duyệt</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="target-pill">
+            <span>🎯 Mục tiêu:</span>
+            <strong id="topbarTargetScore">800</strong>
+          </div>
+          <div class="estimate-pill">
+            <span>⚡ Ước tính:</span>
+            <strong id="topbarEstScore">--</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content" id="mainContent">
+        <!-- Dynamic views rendered here -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Settings & Local Backup Modal -->
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>⚙️ Cài đặt mục tiêu & Dữ liệu Local</h2>
+        <button class="icon-btn" id="closeSettingsBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="inputUserName">Tên học viên</label>
+          <input type="text" id="inputUserName" placeholder="VD: Chuyen Nguyen" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inputStartDate">Ngày bắt đầu lộ trình</label>
+            <input type="date" id="inputStartDate" />
+          </div>
+          <div class="form-group">
+            <label for="inputTargetScore">Mục tiêu điểm TOEIC</label>
+            <input type="number" id="inputTargetScore" min="450" max="990" step="5" value="800" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="inputSpeechRate">Tốc độ giọng đọc Listening (Web Speech API)</label>
+          <select id="inputSpeechRate">
+            <option value="0.85">0.85x — Chậm (Dễ nghe)</option>
+            <option value="0.95" selected>0.95x — Chuẩn TOEIC</option>
+            <option value="1.05">1.05x — Nhanh (Luyện phản xạ)</option>
+            <option value="1.15">1.15x — Rất nhanh</option>
+          </select>
+        </div>
+
+        <div class="divider"></div>
+        <h3 class="section-mini-title">💾 Quản lý dữ liệu LocalStorage</h3>
+        <p class="muted-text">Toàn bộ tiến độ từ vựng, điểm số 30 bộ đề và chuỗi ngày học được lưu tự động trên trình duyệt hiện tại. Bạn có thể xuất file JSON để sao lưu hoặc chuyển sang trình duyệt khác.</p>
+        <div class="backup-actions">
+          <button class="btn btn-secondary" id="exportDataBtn">⬇️ Xuất dữ liệu (.json)</button>
+          <label class="btn btn-secondary file-label">
+            ⬆️ Nhập dữ liệu (.json)
+            <input type="file" id="importDataInput" accept=".json" hidden />
+          </label>
+          <button class="btn btn-danger-outline" id="resetDataBtn">🗑️ Xóa tiến độ</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="cancelSettingsBtn">Hủy</button>
+        <button class="btn btn-primary" id="saveSettingsBtn">Lưu cài đặt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Data Scripts -->
+  <script src="data/vocab-data.js"></script>
+  <script src="data/part1-data.js"></script>
+  <script src="data/part2-data.js"></script>
+  <script src="data/part3-data.js"></script>
+  <script src="data/part4-data.js"></script>
+  <script src="data/part5-data.js"></script>
+  <script src="data/part6-data.js"></script>
+  <script src="data/part7-data.js"></script>
+  <script src="data/tests-builder.js"></script>
+
+  <!-- App Core Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/svg-scenes.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/vocab.js"></script>
+  <script src="js/exam.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
