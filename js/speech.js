@@ -71,7 +71,7 @@ window.ToeicSpeech = (function () {
 
   function pickVoice(gender) {
     const enVoices = getEnglishVoices();
-    if (!enVoices.length) return voices[0] || null;
+    if (!enVoices.length) return null;
 
     // If user manually selected a specific voice (for single speaker or vocab)
     const preferredName = getSettings().voiceName;
@@ -212,10 +212,89 @@ window.ToeicSpeech = (function () {
     return true;
   }
 
+  // Real native dictionary MP3 audio for single vocabulary words (falls back to Web Speech API)
+  const dictAudioCache = {};
+  let activeAudioEl = null;
+
+  function stopAudioEl() {
+    if (activeAudioEl) {
+      try {
+        activeAudioEl.pause();
+        activeAudioEl.currentTime = 0;
+      } catch {}
+      activeAudioEl = null;
+    }
+  }
+
+  function speakVocabWord(word, opts = {}) {
+    stop();
+    stopAudioEl();
+    const clean = String(word || '').trim().toLowerCase();
+    const fallback = () => speakText(word, { rate: Math.min(0.85, getRate()), ...opts });
+
+    // Multi-word phrases use Web Speech API directly
+    if (!clean || /\s/.test(clean) || typeof fetch !== 'function') {
+      return fallback();
+    }
+
+    const playUrl = (url) => {
+      try {
+        const audio = new Audio(url);
+        activeAudioEl = audio;
+        audio.onerror = () => fallback();
+        audio.play().catch(() => fallback());
+      } catch {
+        fallback();
+      }
+    };
+
+    if (dictAudioCache[clean] === null) return fallback();
+    if (dictAudioCache[clean]) return playUrl(dictAudioCache[clean]);
+
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 1800) : null;
+
+    fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(clean)}`, controller ? { signal: controller.signal } : undefined)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (timer) clearTimeout(timer);
+        if (!Array.isArray(data)) {
+          dictAudioCache[clean] = null;
+          return fallback();
+        }
+        const urls = [];
+        data.forEach((entry) => {
+          (entry.phonetics || []).forEach((p) => {
+            if (p.audio && p.audio.trim()) urls.push(p.audio.trim());
+          });
+        });
+        const best =
+          urls.find((u) => /-us\.mp3$/i.test(u)) ||
+          urls.find((u) => /-uk\.mp3$/i.test(u)) ||
+          urls[0] ||
+          null;
+        dictAudioCache[clean] = best;
+        if (best) playUrl(best);
+        else fallback();
+      })
+      .catch(() => {
+        if (timer) clearTimeout(timer);
+        fallback();
+      });
+    return true;
+  }
+
+  const origStop = stop;
+  function stopAll() {
+    origStop();
+    stopAudioEl();
+  }
+
   return {
     supported,
-    stop,
+    stop: stopAll,
     speakText,
+    speakVocabWord,
     speakSequence,
     getEnglishVoices,
     scoreVoice,
