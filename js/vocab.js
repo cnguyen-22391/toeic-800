@@ -223,12 +223,12 @@ window.ToeicVocab = (function () {
 
     document.getElementById('speakWordBtn').addEventListener('click', (e) => {
       e.stopPropagation();
-      window.ToeicSpeech.speakText(word.word, { rate: 0.9 });
+      window.ToeicSpeech.speakText(word.word, { rate: Math.min(0.85, window.ToeicSpeech.getRate()) });
     });
 
     document.getElementById('speakExampleBtn').addEventListener('click', (e) => {
       e.stopPropagation();
-      window.ToeicSpeech.speakText(word.example, { rate: 0.92 });
+      window.ToeicSpeech.speakText(word.example, { rate: window.ToeicSpeech.getRate() });
     });
 
     document.getElementById('prevCardBtn').addEventListener('click', () => {
@@ -347,7 +347,7 @@ window.ToeicVocab = (function () {
     `;
 
     document.getElementById('quizSpeakBtn').addEventListener('click', () => {
-      window.ToeicSpeech.speakText(q.word.word, { rate: 0.9 });
+      window.ToeicSpeech.speakText(q.word.word, { rate: Math.min(0.85, window.ToeicSpeech.getRate()) });
     });
 
     quizAnswered = false;
@@ -429,7 +429,7 @@ window.ToeicVocab = (function () {
     `;
 
     el.querySelectorAll('.speak-row-btn').forEach((btn) => {
-      btn.addEventListener('click', () => window.ToeicSpeech.speakText(btn.dataset.word, { rate: 0.9 }));
+      btn.addEventListener('click', () => window.ToeicSpeech.speakText(btn.dataset.word, { rate: Math.min(0.85, window.ToeicSpeech.getRate()) }));
     });
 
     el.querySelectorAll('.toggle-master-btn').forEach((btn) => {

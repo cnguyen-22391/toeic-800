@@ -246,18 +246,18 @@ window.ToeicExam = (function () {
 
     if (q.part === 1) {
       const seq = q.audioStatements.map((st, idx) => ({
-        text: `${String.fromCharCode(65 + idx)}. ${st}`,
+        text: `Statement ${String.fromCharCode(65 + idx)}. ${st}`,
         gender: idx % 2 === 0 ? 'M' : 'F',
-        pauseMs: 650
+        pauseMs: 950
       }));
       window.ToeicSpeech.speakSequence(seq, null, done);
     } else if (q.part === 2) {
       const seq = [
-        { text: q.audioQuestion, gender: 'M', pauseMs: 700 },
+        { text: q.audioQuestion, gender: 'M', pauseMs: 1050 },
         ...q.audioStatements.map((st, idx) => ({
           text: `${String.fromCharCode(65 + idx)}. ${st}`,
           gender: 'F',
-          pauseMs: 600
+          pauseMs: 850
         }))
       ];
       window.ToeicSpeech.speakSequence(seq, null, done);
@@ -265,11 +265,11 @@ window.ToeicExam = (function () {
       const seq = q.turns.map((turn) => ({
         text: turn.t,
         gender: turn.s === 'M' ? 'M' : 'F',
-        pauseMs: 380
+        pauseMs: 550
       }));
       window.ToeicSpeech.speakSequence(seq, null, done);
     } else if (q.part === 4) {
-      window.ToeicSpeech.speakText(q.transcript, { gender: q.gender || 'F', onEnd: done });
+      window.ToeicSpeech.speakText(q.transcript, { gender: q.gender || 'F', sentencePauseMs: 420, onEnd: done });
     }
   }
 
@@ -311,8 +311,13 @@ window.ToeicExam = (function () {
               <div class="audio-player-bar">
                 <button class="btn btn-primary btn-sm" id="playAudioBtn">🔊 Play Audio (Part ${q.part})</button>
                 <button class="btn btn-secondary btn-sm" id="stopAudioBtn">⏹ Stop</button>
-                <button class="btn btn-ghost btn-sm" id="toggleTranscriptBtn">${showLiveTranscript ? '🙈 Hide Transcript' : '📄 Show Transcript (Practice)'}</button>
-                <span class="muted-text" id="audioStatusText" style="margin:0;margin-left:auto">Ready to play</span>
+                <select id="inlineSpeedSelect" class="btn-ghost btn-sm" title="Adjust playback speed">
+                  ${[0.7, 0.8, 0.85, 0.95, 1.05]
+                    .map((r) => `<option value="${r}" ${window.ToeicSpeech.getRate() === r ? 'selected' : ''}>${r.toFixed(2)}x</option>`)
+                    .join('')}
+                </select>
+                <button class="btn btn-ghost btn-sm" id="toggleTranscriptBtn">${showLiveTranscript ? '🙈 Hide Transcript' : '📄 Show Transcript'}</button>
+                <span class="muted-text" id="audioStatusText" style="margin:0;margin-left:auto">Voice: ${window.ToeicSpeech.getActiveVoiceLabel()}</span>
               </div>
               ${showLiveTranscript ? `<div class="transcript-box"><strong>Transcript:</strong>\n${q.transcript}</div>` : ''}
             `
@@ -394,6 +399,14 @@ window.ToeicExam = (function () {
       stopBtn.addEventListener('click', () => {
         window.ToeicSpeech.stop();
         if (audioStatus) audioStatus.textContent = 'Audio stopped';
+      });
+    }
+    const speedSel = document.getElementById('inlineSpeedSelect');
+    if (speedSel) {
+      speedSel.addEventListener('change', (e) => {
+        const nextRate = Number(e.target.value) || 0.85;
+        window.ToeicStorage.updateSettings({ speechRate: nextRate });
+        window.ToeicApp.toast(`Audio speed set to ${nextRate.toFixed(2)}x`);
       });
     }
     const trBtn = document.getElementById('toggleTranscriptBtn');

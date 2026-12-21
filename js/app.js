@@ -121,12 +121,26 @@ window.ToeicApp = (function () {
     const cancelBtn = document.getElementById('cancelSettingsBtn');
     const saveBtn = document.getElementById('saveSettingsBtn');
 
+    function populateVoiceSelect(selectedName) {
+      const sel = document.getElementById('inputVoiceName');
+      if (!sel) return;
+      const enVoices = window.ToeicSpeech.getEnglishVoices();
+      const opts = ['<option value="auto">Auto (Best Natural / Neural Voice)</option>'];
+      enVoices.forEach((v) => {
+        const star = window.ToeicSpeech.scoreVoice(v) >= 60 ? '⭐ ' : '';
+        opts.push(`<option value="${v.name.replace(/"/g, '&quot;')}">${star}${v.name} (${v.lang})</option>`);
+      });
+      sel.innerHTML = opts.join('');
+      sel.value = selectedName || 'auto';
+    }
+
     function openModal() {
       const s = window.ToeicStorage.getState().settings;
       document.getElementById('inputUserName').value = s.userName || '';
       document.getElementById('inputStartDate').value = s.startDate || window.ToeicStorage.todayStr();
       document.getElementById('inputTargetScore').value = s.targetScore || 800;
-      document.getElementById('inputSpeechRate').value = String(s.speechRate || 0.95);
+      document.getElementById('inputSpeechRate').value = String(s.speechRate || 0.85);
+      populateVoiceSelect(s.voiceName || 'auto');
       modal.classList.remove('hidden');
     }
 
@@ -143,13 +157,27 @@ window.ToeicApp = (function () {
         userName: document.getElementById('inputUserName').value.trim() || 'TOEIC 800 Learner',
         startDate: document.getElementById('inputStartDate').value || window.ToeicStorage.todayStr(),
         targetScore: Math.max(450, Math.min(990, Number(document.getElementById('inputTargetScore').value) || 800)),
-        speechRate: Number(document.getElementById('inputSpeechRate').value) || 0.95
+        speechRate: Number(document.getElementById('inputSpeechRate').value) || 0.85,
+        voiceName: document.getElementById('inputVoiceName').value || 'auto'
       });
       closeModal();
       refreshBadges();
       navigate(currentView);
       toast('Settings saved successfully!');
     });
+
+    const testVoiceBtn = document.getElementById('testVoiceBtn');
+    if (testVoiceBtn) {
+      testVoiceBtn.addEventListener('click', () => {
+        const rate = Number(document.getElementById('inputSpeechRate').value) || 0.85;
+        const voiceName = document.getElementById('inputVoiceName').value || 'auto';
+        window.ToeicStorage.updateSettings({ speechRate: rate, voiceName });
+        window.ToeicSpeech.speakText(
+          'Good morning! Welcome to TOEIC 800 Master. The quarterly meeting will begin in Conference Room B at ten o’clock.',
+          { rate }
+        );
+      });
+    }
 
     document.getElementById('exportDataBtn').addEventListener('click', () => {
       window.ToeicStorage.exportJson();

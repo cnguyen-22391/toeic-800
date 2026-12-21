@@ -118,14 +118,27 @@
             <input type="number" id="inputTargetScore" min="450" max="990" step="5" value="800" />
           </div>
         </div>
-        <div class="form-group">
-          <label for="inputSpeechRate">Listening Audio Speed (Web Speech API)</label>
-          <select id="inputSpeechRate">
-            <option value="0.85">0.85x — Slower (Clearer)</option>
-            <option value="0.95" selected>0.95x — Standard TOEIC Pace</option>
-            <option value="1.05">1.05x — Fast (Speed Training)</option>
-            <option value="1.15">1.15x — Very Fast</option>
-          </select>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inputSpeechRate">Listening Audio Speed</label>
+            <select id="inputSpeechRate">
+              <option value="0.7">0.70x — Very Slow (Clear Articulation)</option>
+              <option value="0.8">0.80x — Slow & Clear</option>
+              <option value="0.85" selected>0.85x — Recommended TOEIC Pace</option>
+              <option value="0.95">0.95x — Natural Native Pace</option>
+              <option value="1.05">1.05x — Fast (Speed Training)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inputVoiceName">Preferred English Voice</label>
+            <select id="inputVoiceName">
+              <option value="auto">Auto (Best Natural / Neural Voice)</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-bottom:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <button type="button" class="btn btn-secondary btn-sm" id="testVoiceBtn">🔊 Test Voice</button>
+          <span class="muted-text" style="margin:0">Tip: Microsoft Edge provides ultra-clear <strong>Online (Natural)</strong> voices!</span>
         </div>
 
         <div class="divider"></div>

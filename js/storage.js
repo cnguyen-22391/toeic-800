@@ -19,7 +19,8 @@ window.ToeicStorage = (function () {
         targetScore: 800,
         targetDays: 90,
         dailyVocabGoal: 20,
-        speechRate: 0.95,
+        speechRate: 0.85,
+        voiceName: 'auto',
         theme: 'light'
       },
       vocab: {
